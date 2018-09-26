@@ -3,13 +3,14 @@
 ## Parts Explosion
 
 The gokb datamodel is based upon the parts explosion pattern, and in it's simplest form can be represented as follows:
+
 ![](https://github.com/openlibraryenvironment/gokb/blob/g3_master/images/GOKb%20Datamodel%201.png)
 
 The fundamental unit in the PE model is the component (KBComponent) and the fundamental connectivity is provided by the Combo. A component may be recursively "Exploded" by navigating any of its 1:M combo properties. Combo objects carry a discriminator property so we can label the relationship (EG Title -> Publisher combo might have a type "Title-publisher". Combo relationships are considered to be transitive).
 
 ## Extended Entity - Relational / Object Relational Concepts
 
-[[https://github.com/openlibraryenvironment/gokb/blob/g3-master/images/GOKb%20DM%202.png]]
+![](https://github.com/openlibraryenvironment/gokb/blob/g3-master/images/GOKb%20DM%202.png)
 
 GOKb exploits the fundamental underlying Hibernate ORM by subclassing components as needed for specific application types, for example, a component can represent any of a TitleInstance, a Package, a Platform, a TIPP (See later), an Organisation - or many other fundamental system concepts. Class herarchies are generally not used in the data model outside the KBComponent structure, there are some exceptions tho - just watch for the extends <<Superclass>> marker on objects in the domain directory.
 
@@ -23,7 +24,7 @@ Therefore, the choice to exploit the more expressive, slightly slower combo appr
 
 A tipp is a ternary relation that joins a Title Instance, a Package and a Platform. We have a business rule that TIPP objects are immutable - they can be replaced, but not (usually) edited. Later this rule softened to say that the fundamental relations in a TIPP are immutable, but properties can be amended / extended without creating a new TIPP. The concept was borrowed from the [KB+](https://github.com/k-int/KBPlusPrivate) (Originally [KB+](https://github.com/k-int/KBPlus)) datamodel where the arrangement WITHOUT the combo mechanism looks like this:
 
-[[https://github.com/openlibraryenvironment/gokb/blob/g3_master/images/GOKb%20DM%203.png]]
+![](https://github.com/openlibraryenvironment/gokb/blob/g3_master/images/GOKb%20DM%203.png)
 
 ## Why/How does this datamodel relate to other implementations / datastore technologies
 
