@@ -42,15 +42,183 @@ The JSON is substantially simpler for platform names, as there is currently no s
 
 One challenge in GOKb is to record institutional variant identifiers (For example, UK JUSP Title IDs for counter statistics). GOKb provides an API for maintainers of proprietary identifiers to post records (Which must contain at least one shared common identifier) containing their own local IDs. These IDs will be absorbed into the GOKb record and added to the list of identifiers (Publisher data and a number of other properties may also be enriched using this mechanism). 
 
-Systems can post a JSON document to /gokb/integration/crossReferenceTitle structured as
+Systems can post a single JSON object or an JSON array containing these objects to /gokb/integration/crossReferenceTitle structured as
 
     {
-        'title':'some title',
-        'publisher':'some publisher',
-        'identifiers':[
-          { 'type':'issn', 'value':'0123-1234' },
-          { 'type':'doi', 'value':'doi://xxxxxxx' }
-        ]
+      "identifiers" : [
+         {
+            "type" : "eissn",
+            "value" : "1234-5678"
+         },
+         {
+            "type" : "zdb",
+            "value" : "12345678-7"
+         }
+      ],
+      "imprint" : "",
+      "medium" : "Journal",
+      "type" : "Serial",
+      "name" : "The Title",
+      "publishedFrom" : "1982-01-01",
+      "publishedTo" : "",
+      "publisher_history" : [
+         {
+            "endDate" : "",
+            "name" : "Some Publisher",
+            "startDate" : "1982-01-01",
+            "status" : "Active"
+         }
+      ],
+      "status" : "Current",
+      "historyEvents" : [
+        {
+            "date" : "1982-01-01",
+            "from" : [{
+              "identifiers" : [
+                  {
+                    "type" : "issn",
+                    "value" : "3456-9876"
+                  },
+                  {
+                    "type" : "eissn",
+                    "value" : "1111-2222"
+                  }
+              ],
+              "title" : "Previous Title"
+            }],
+            "to" : [
+              {
+                "identifiers" : [
+                  {
+                      "type" : "eissn",
+                      "value" : "1234-5678"
+                  },
+                  {
+                      "type" : "zdb",
+                      "value" : "12345678-7"
+                  }
+                ],
+                "title" : "The Title"
+              }
+            ]
+        }
+      ]
     }
 
-Other methods are provided for loading bulk title lists, but not intended for general consumption. See code for details.
+# Package Cross-Referencing
+
+Packages can be referenced via the integration API as well. The required JSON structure is closely related to the internal package data model. If the supplied package already exists in the GOKb instance, it will apply an update to this package. If the matched package has Curatory Groups attached to it, the user sending the update must be part of at least one of those groups as well. Otherwise, the API will return status 403 and a message explaining the error. If TIPPs of the existing package are not present in the update, their status will be set to `Retired`.
+
+Systems can post a JSON document to `/gokb/integration/crossReferencePackage`. These object consist of a `packageHeader` object as well as an array ob TIPP objects. The packageHeader contains information relevant to the whole package, where only the package name itself is required information. The TIPP objects contain platform information (which will be the same as the package platform in most cases), title references shortened to only their title and identifiers, as well as an array with one or more coverage statements.
+
+    {
+      "packageHeader" : {
+          "breakable" : "<Package.Breakable (Refdata)>",
+          "consistent" : "<Package.Consistent (Refdata)>",
+          "curatoryGroups" : [
+            "CuratoryGroup1",
+            "CuratoryGroup2"
+          ],
+          "fixed" : "<Package.Breakable (Refdata)>",
+          "global" : "<Package.Global (Refdata)>",
+          "listStatus" : "Package.ListStatus (Refdata)",
+          "listVerifiedDate" : "<timestamp>",
+          "userListVerifier" : "<username>",
+          "name" : "Package Name",
+          "nominalPlatform" : {
+            "name" : "Package Platform",
+            "primaryUrl" : "http://platform.url"
+          },
+          "nominalProvider" : "Package Provider name",
+          "paymentType" : "<Package.PaymentType (Refdata)>",
+          "scope" : "<Package.Scope (Refdata)>",
+          "source" : {
+            "name" : "Package Source Name",
+            "url" : "http://source.url"
+          },
+          "variantNames" : [
+            "Package Variant I"
+          ],
+          "identifiers" : [{
+            "type" : "<namespace>",
+            "value" : "<value>"
+          }]
+      },
+      "tipps" : [
+            {
+            "accessEnd" : "",
+            "accessStart" : "",
+            "coverage" : [
+                {
+                  "coverageDepth" : "Fulltext",
+                  "coverageNote" : "This is a Note",
+                  "embargo" : "",
+                  "startDate" : "2001-01-01",
+                  "startVolume" : "10",
+                  "startIssue" : "1",
+                  "endDate" : "2012-12-31",
+                  "endVolume" : "20",
+                  "endIssue" : "15"
+                }
+            ],
+            "medium" : "<TitleInstancePackagePlatform.Format (Refdata)>",
+            "platform" : {
+                "name" : "TIPP1 Platform",
+                "primaryUrl" : "http://tipp-platform.url"
+            },
+            "status" : "Current",
+            "title" : {
+                "identifiers" : [
+                  {
+                      "type" : "eissn",
+                      "value" : "1234-5678"
+                  },
+                  {
+                      "type" : "zdb",
+                      "value" : "12345678-7"
+                  }
+                ],
+                "name" : "TIPP1 Title",
+                "type" : "Serial"
+            },
+            "url" : "http://tipp1-platform.url/journal/xyz.html"
+          },
+          {
+            "accessEnd" : "<timestamp>",
+            "accessStart" : "<timestamp>",
+            "coverage" : [
+                {
+                  "coverageDepth" : "Fulltext",
+                  "coverageNote" : "",
+                  "embargo" : "P1Y",
+                  "endDate" : "",
+                  "endIssue" : "",
+                  "endVolume" : "",
+                  "startDate" : "1982-01-01",
+                  "startIssue" : "",
+                  "startVolume" : "1"
+                }
+            ],
+            "medium" : "Electronic",
+            "platform" : {
+                "name" : "TIPP2 Platform",
+                "primaryUrl" : "http://tipp2-platform.url"
+            },
+            "status" : "Current",
+            "title" : {
+                "identifiers" : [
+                  {
+                      "type" : "eissn",
+                      "value" : "2345-6789"
+                  },
+                  {
+                      "type" : "issn",
+                      "value" : "5555-2222"
+                  }
+                ],
+                "name" : "TIPP2 Title",
+                "type" : "Serial"
+            },
+            "url" : "http://tipp2-platform.url/journal/abc.html"
+          }
+    }
