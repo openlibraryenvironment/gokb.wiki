@@ -3,8 +3,7 @@
 ## Parts Explosion
 
 The gokb datamodel is based upon the parts explosion pattern, and in it's simplest form can be represented as follows:
-
-[[https://github.com/openlibraryenvironment/gokb/blob/g3-master/images/GOKb%20Datamodel%201.png]]
+![](https://github.com/openlibraryenvironment/gokb/blob/g3_master/images/GOKb%20Datamodel%201.png)
 
 The fundamental unit in the PE model is the component (KBComponent) and the fundamental connectivity is provided by the Combo. A component may be recursively "Exploded" by navigating any of its 1:M combo properties. Combo objects carry a discriminator property so we can label the relationship (EG Title -> Publisher combo might have a type "Title-publisher". Combo relationships are considered to be transitive).
 
