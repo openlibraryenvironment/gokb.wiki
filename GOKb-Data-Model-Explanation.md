@@ -10,11 +10,9 @@ The fundamental unit in the PE model is the component (KBComponent) and the fund
 
 ## Extended Entity - Relational / Object Relational Concepts
 
-GOKb exploits the fundamental underlying Hibernate ORM.
+![](https://github.com/openlibraryenvironment/gokb/blob/g3_master/images/GOKb%20DM%202.png)
 
-![](https://github.com/openlibraryenvironment/gokb/blob/g3-master/images/GOKb%20DM%202.png)
-
-It does so by subclassing components as needed for specific application types, for example, a component can represent any of a TitleInstance, a Package, a Platform, a TIPP (See later), an Organisation - or many other fundamental system concepts. Class herarchies are generally not used in the data model outside the KBComponent structure, there are some exceptions tho - just watch for the extends <<Superclass>> marker on objects in the domain directory.
+GOKb exploits the fundamental underlying Hibernate ORM by subclassing components as needed for specific application types, for example, a component can represent any of a TitleInstance, a Package, a Platform, a TIPP (See later), an Organisation - or many other fundamental system concepts. Class herarchies are generally not used in the data model outside the KBComponent structure, there are some exceptions tho - just watch for the extends <<Superclass>> marker on objects in the domain directory.
 
 ## When does GOKb use a Component vs a normal Object/Table
 
