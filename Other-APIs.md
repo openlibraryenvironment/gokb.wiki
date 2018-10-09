@@ -5,6 +5,23 @@ GOKb search supports content type negotiation. So for example, the following
 
 can be used to get a list of titles via JSON. Each search template defines particular access points (See the HTML source at this stage - an explain page for each template could be developed if time/demand allows). Pagination is via the same parameters controlling the HTML page - basically add format=json to the end of the URL.
 
+# List Namepaces
+Target: `https://gokb.org/gokb/api/namespaces?`
+
+Returns a JSON response containing a list of all identifier namespaces currently specified in GOKb in the form:
+```
+{
+  "code":"success",
+  "result":[
+    {"value":"issn","category":"isxn"},
+    {"value":"eissn","category":"isxn"},
+    {"value":"zdb","category":""},
+    ...
+  ],
+  "message":""
+}
+```
+
 # Elasticsearch APIs
 There are two endpoints for searching the Elasticsearch index of GOKb. One is used for retrieving components by a wide range of filter methods, the other is geared towards providing results for typeahead. Both endpoint support positional parameters (`max`, `offset`/`from`).
 
