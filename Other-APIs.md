@@ -31,17 +31,17 @@ Target: `https://gokb.org/gokb/api/find?`
 
 ### General search fields
 
-| Field Name    | Value Range/Pattern                                                                                         | DB Equivalent       |   |   |
-|---------------|-------------------------------------------------------------------------------------------------------------|---------------------|---|---|
-| name          | -                                                                                                           | name                |   |   |
-| altname       | -                                                                                                           | variantNames        |   |   |
-| label         | -                                                                                                           | name+variantNames   |   |   |
-| componentType | Package, JournalInstance, BookInstance, DatabaseInstance, Platform, Org, TitleInstancePackagePlatform/TIPP  | class.simpleName    |   |   |
-| uuid          | -                                                                                                           | uuid                |   |   |
-| status        | Current, Retired, Expected, Deleted                                                                         | status.value        |   |   |
-| identifier    | {identifier value} or {namespace},{identifier value}                                                        | ids                 |   |   |
-| id            | {OID*}                                                                                                      | logEntityId         |   |   |
-| sortname      | -                                                                                                           | name (not analyzed) |   |   |
+| Field Name    | Value Range/Pattern                                                                                         | DB Equivalent       |
+|---------------|-------------------------------------------------------------------------------------------------------------|---------------------|
+| name          | -                                                                                                           | name                |
+| altname       | -                                                                                                           | variantNames        |
+| label         | -                                                                                                           | name+variantNames   |
+| componentType | Package, JournalInstance, BookInstance, DatabaseInstance, Platform, Org, TitleInstancePackagePlatform/TIPP  | class.simpleName    |
+| uuid          | -                                                                                                           | uuid                |
+| status        | Current, Retired, Expected, Deleted                                                                         | status.value        |
+| identifier    | {identifier value} or {namespace},{identifier value}                                                        | ids                 |
+| id            | {OID*}                                                                                                      | logEntityId         |
+| sortname      | -                                                                                                           | name (not analyzed) |
 
 * OID: The Object ID consist of the class name of the object and its database ID, i.e.: org.gokb.cred.Org:12345
 
