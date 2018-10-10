@@ -55,7 +55,7 @@ As root
 
     sudo su - postgres
     psql
-    CREATE DATABASE gokb;
+    CREATE DATABASE gokbg3;
     CREATE USER knowint WITH PASSWORD 'knowint';
     GRANT ALL PRIVILEGES ON DATABASE gokb to knowint;
     \q
@@ -71,8 +71,8 @@ You can grab war from github or build yourself locally --
 
     service tomcat8 stop
     cd /var/lib/tomcat8/webapps
-    wget https://github.com/openlibraryenvironment/gokb/releases/download/v8.0.0/gokb-8.0.0.war
-    mv gokb-8.0.0.war gokb.war
+    wget https://github.com/openlibraryenvironment/gokb/releases/download/v8.0.0/gokb-8.0.1.war
+    mv gokb-8.0.1.war gokb.war
     chown tomcat8:tomcat8 gokb.war
 
 Tomcat should autodeploy the war. If you downloaded the war as root, the deployment folder should still be owned by tomcat8:tomcat8
