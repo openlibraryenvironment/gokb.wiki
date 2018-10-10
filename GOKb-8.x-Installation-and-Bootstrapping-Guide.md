@@ -71,7 +71,7 @@ You can grab war from github or build yourself locally --
 
     service tomcat8 stop
     cd /var/lib/tomcat8/webapps
-    wget https://github.com/openlibraryenvironment/gokb/releases/download/v8.0.0/gokb-8.0.1.war
+    wget https://github.com/openlibraryenvironment/gokb/releases/download/v8.0.1/gokb-8.0.1.war
     mv gokb-8.0.1.war gokb.war
     chown tomcat8:tomcat8 gokb.war
 
