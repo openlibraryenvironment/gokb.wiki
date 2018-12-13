@@ -23,7 +23,7 @@ Returns a JSON response containing a list of all identifier namespaces currently
 ```
 
 # Elasticsearch APIs
-There are two endpoints for searching the Elasticsearch index of GOKb. One is used for retrieving components by a wide range of filter methods, the other is geared towards providing results for typeahead. Both endpoint support positional parameters (`max`, `offset`/`from`).
+There are two endpoints for searching the Elasticsearch index of GOKb. One is used for retrieving components by a wide range of filter methods, the other is geared towards providing results for typeahead. Both endpoints support pagination parameters (`max`, `offset`/`from`).
 
 ## Component retrieval ('find')
 
@@ -38,7 +38,7 @@ Target: `https://gokb.org/gokb/api/find?`
 | label         | -                                                                                                           | name+variantNames   |
 | componentType | Package, JournalInstance, BookInstance, DatabaseInstance, Platform, Org, TitleInstancePackagePlatform/TIPP  | class.simpleName    |
 | uuid          | -                                                                                                           | uuid                |
-| status        | Current, Retired, Expected, Deleted                                                                         | status.value        |
+| status        | Current, Retired, Expected, Deleted (Repeatable)                                                                        | status.value        |
 | identifier    | {identifier value} or {namespace},{identifier value}                                                        | ids                 |
 | id            | {OID*}                                                                                                      | logEntityId         |
 | sortname      | -                                                                                                           | name (not analyzed) |
@@ -64,4 +64,4 @@ Target: `https://gokb.org/gokb/api/find?`
 
 Target: `https://gokb.org/gokb/api/suggest?`
 
-The suggest endpoint accepts two parameters `q` and `componentType` (aside from positionals). It searches in the n-grams of the `name` field of indexed components.
+The suggest endpoint accepts parameters `q`,`componentType` and `status` (repeatable). It searches in the n-grams of the `name` field of indexed components.
