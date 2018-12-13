@@ -52,9 +52,8 @@ Target: `https://gokb.org/gokb/api/find?`
 | provider      | -                                                                                                               | Package                                       | provider.name         |
 | publisher     | {OID*}                                                                                                          | JournalInstance BookInstance DatabaseInstance | currentPublisher      |
 | listStatus    | Checked, In Progress                                                                                            | Package                                       | listStatus            |
-| package       | {OID*}                                                                                                          | TIPP                                          | pkg                   |
-| title         | {OID*}                                                                                                          | TIPP                                          | title                 |
-| hostPlatform  | {OID*}                                                                                                          | TIPP                                          | hostPlatform          |
+| linkedPackage       | {OID*}                                                                                                          | TIPP                                          | pkg                   |
+| linkedTitle         | {OID*}                                                                                                          | TIPP                                          | title                 |
 | role          | Licensor, Broker, Vendor, Content Provider, Platform Provider, Issuing Body, Imprint, Licensee, Publisher, Host | Org                                           | roles (name)          |
 | curatoryGroup | -                                                                                                               | Package Platform                              | curatoryGroups (name) |
 
