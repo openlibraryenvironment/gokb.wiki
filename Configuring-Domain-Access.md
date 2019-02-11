@@ -9,7 +9,7 @@
 
 # Setting up ACL
 
-GOKb uses [Spring Security ACL](http://plugins.grails.org/plugin/grails/spring-security-acl) to secure access on a domain class basis. Access to each domain is bound to a `KBDomainClass` object. These objects will be created on the first start of the application. To use them in the ACL context, first an AclClass `org.gokb.cred.KBDomainClass` has to be created via the [Spring Security UI](http://plugins.grails.org/plugin/grails/spring-security-ui) ( *Admin* --> *User Management Console* or `/aclClass/create`).
+GOKb uses [Spring Security ACL](http://plugins.grails.org/plugin/grails/spring-security-acl) to secure access on a domain class basis. Access to each domain is bound to a `KBDomainInfo` object. These objects will be created on the first start of the application. To use them in the ACL context, first an AclClass `org.gokb.cred.KBDomainInfo` has to be created via the [Spring Security UI](http://plugins.grails.org/plugin/grails/spring-security-ui) ( *Admin* --> *User Management Console* or `/aclClass/create`).
 
 
 
