@@ -105,6 +105,50 @@ Systems can post a single JSON object or an JSON array containing these objects 
       ]
     }
 
+GOKb will try to match the ingested titles or create them if they do not currently exist.
+
+## Return
+GOKb returns a JSON object or an array of such objects, corresponding to the format used to import the titles. 
+
+Success:
+
+    {
+       "result": "OK",
+       "message": "Created/looked up title ${title.id}",
+       "cls": "[title.class.name]",
+       "titleId": [title.id]
+    }
+
+Validation failed:
+
+    {
+       "result": "ERROR",
+       "message": "[ValidationException.getMessage()]",
+       "exception": "ValidationException.toString()",
+       "baddata": [ingested JSON object]
+    }
+
+Error when cross-referencing title (after successful pre-validation):
+
+    {
+       "result": "ERROR",
+       "message": "Cross Reference Title failed: [ingested JSON object]",
+       "baddata": [ingested JSON object],
+       "errors": [
+                    "Error message #1",
+                    "Error message #2"
+                 ]
+    }
+
+Unknown exception:
+
+    {
+       "result": "ERROR",
+       "message": "There was an error trying to reference title '${titleObj.name}'",
+       "baddata": [ingested JSON object],
+       "exception": "Exception.toString()",
+    }
+
 # Package Cross-Referencing
 
 Packages can be referenced via the integration API as well. The required JSON structure is closely related to the internal package data model. If the supplied package already exists in the GOKb instance, it will apply an update to this package. If the matched package has Curatory Groups attached to it, the user sending the update must be part of at least one of those groups as well. Otherwise, the API will return status 403 and a message explaining the error. If TIPPs of the existing package are not present in the update, their status will be set to `Retired`.
@@ -221,4 +265,56 @@ Systems can post a JSON document to `/gokb/integration/crossReferencePackage`. T
             },
             "url" : "http://tipp2-platform.url/journal/abc.html"
           }
+    }
+
+## Return
+GOKb returns a JSON object containing a report for the package import.
+
+Success:
+
+    {
+      "result": "OK",
+      "message": "Created/Updated package ${json.packageHeader.name} with ${tippctr} TIPPs. (Previously: ${existing_tipps.size()}, Retired: ${num_deleted_tipps})",
+      "pkgId": [package.id]
+    }
+
+Validation error(s):
+
+    {
+      "result": "ERROR",
+      "message": "Package was created, but tipps have not been loaded because of validation errors!",
+      "errors": [
+         {
+           "code": 400,
+           "message": "[specific error message]",
+         },
+         ...
+       ]
+    }
+
+Upload denied:
+
+    {
+      "result": "ERROR",
+      "message": "Insufficient permissions to edit matched Package ${the_pkg}. You have to belong to a connected CuratoryGroup to edit Packages."
+    }
+
+Error creating the package itself:
+
+    {
+      "result": "ERROR",
+      "errors": [
+        {
+          "code": 400,
+          "message": "Package could not be matched/created!"
+        }
+      ]
+    }
+
+General Exception:
+
+    {
+      "result": "ERROR",
+      "message": "Package referencing failed with exception!",
+      "exception": "Exception.toString()"
     }
