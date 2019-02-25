@@ -4,6 +4,7 @@ Please note that The GOKb integration API is protected using HTTP-BASIC authenti
 
 # Organisations
 
+## JSON-LD
 May be pushed to /gokb/integration/assertJsonLdOrg. This endpoint accepts a HTTP Post containing a JSON-LD encoded organisation record of the form
 
       {
@@ -28,14 +29,64 @@ May be pushed to /gokb/integration/assertJsonLdOrg. This endpoint accepts a HTTP
 
 Then integration API will attempt identifier and normalised name matching. If matched, any identifiers will be added to the identified record, otherwise a new Org record will be created. The directory https://github.com/openlibraryenvironment/gokb/tree/master/linkedData/orgsHarvest/ncsuONLD contains details of one way the NCSU Linked data may be synchronized with GOKb by parsing the export file and pushing records into GOKb via this interface.
 
+## Cross-Referencing
+
+Another endpoint for trusted sources to send much more detailed information is `gokb/integration/assertOrg`. This endpoint processes JSON objects which are mapped closely to the GOKb database structure.
+
+  {
+    "name": "The Belgian Mathematical Society",
+    "variantNames": [
+      "Société mathématique de Belgique",
+      "Belgisch Wiskundig Genootschap",
+      "Belgische Mathematische Gesellschaft"
+    ],
+    "homepage": "http://bms.ulb.ac.be/cgi/welcome.php",
+    "identifiers": [
+      {
+        "type": "global",
+        "value": "http://d-nb.info/gnd/75133-9"
+      },
+      {
+        "type": "global",
+        "value": "http://viaf.org/viaf/124223359"
+      },
+      {
+        "type": "global",
+        "value": "http://id.loc.gov/authorities/names/no94017076.html"
+      }
+    ],
+    roles : ["Publisher", "Content Provider", ...]
+  }
+
 # Platforms
 
-Can be created by posting JSON to gokb/integration/assertJsonldPlatform
+## JSON-LD
+Can be created by posting JSON to `gokb/integration/assertJsonldPlatform`
 
 The JSON is substantially simpler for platform names, as there is currently no shared way to identify platforms used. Normalised name matching is used. Post JSON formed as
 
     {
         "skos:prefLabel":"Your Platform Name"
+    }
+
+## Cross-Referencing
+
+Another endpoint for trusted sources to send much more detailed information is `gokb/integration/crossReferencePlatform`. At minimum, a platform record consists of its primary name and its primary URL
+
+    {
+       "platformName" : "My Platform",
+       "platformUrl" : "http://my-plt.url"
+    }
+
+If the record matches an existing platform, its GOKb "core fields" can be updated via this method (such as new variant names or identifiers), otherwise a new platform will be created. A more detailed example would be:
+
+    {
+       "platformName" : "Platform1",
+       "platformUrl" : "http://my-plt.url",
+       "variantNames" : ["New Variant1", "New Variant2"],
+       "provider" : "Existing Provider",
+       "curatoryGroups" : ["CG1", "CG2"],
+       "authentication" : "IP"
     }
 
 # Title Cross-Referencing (And CoReferencing)
