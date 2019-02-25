@@ -33,30 +33,30 @@ Then integration API will attempt identifier and normalised name matching. If ma
 
 Another endpoint for trusted sources to send much more detailed information is `gokb/integration/assertOrg`. This endpoint processes JSON objects which are mapped closely to the GOKb database structure.
 
-  {
-    "name": "The Belgian Mathematical Society",
-    "variantNames": [
-      "Société mathématique de Belgique",
-      "Belgisch Wiskundig Genootschap",
-      "Belgische Mathematische Gesellschaft"
-    ],
-    "homepage": "http://bms.ulb.ac.be/cgi/welcome.php",
-    "identifiers": [
-      {
-        "type": "global",
-        "value": "http://d-nb.info/gnd/75133-9"
-      },
-      {
-        "type": "global",
-        "value": "http://viaf.org/viaf/124223359"
-      },
-      {
-        "type": "global",
-        "value": "http://id.loc.gov/authorities/names/no94017076.html"
-      }
-    ],
-    roles : ["Publisher", "Content Provider", ...]
-  }
+    {
+        "name": "The Belgian Mathematical Society",
+        "variantNames": [
+          "Société mathématique de Belgique",
+          "Belgisch Wiskundig Genootschap",
+          "Belgische Mathematische Gesellschaft"
+        ],
+        "homepage": "http://bms.ulb.ac.be/cgi/welcome.php",
+        "identifiers": [
+            {
+               "type": "global",
+               "value": "http://d-nb.info/gnd/75133-9"
+            },
+            {
+               "type": "global",
+               "value": "http://viaf.org/viaf/124223359"
+            },
+            {
+               "type": "global",
+               "value": "http://id.loc.gov/authorities/names/no94017076.html"
+            }
+        ],
+        roles : ["Publisher", "Content Provider", ...]
+    }
 
 # Platforms
 
