@@ -35,7 +35,7 @@ Can be created by posting JSON to gokb/integration/assertJsonldPlatform
 The JSON is substantially simpler for platform names, as there is currently no shared way to identify platforms used. Normalised name matching is used. Post JSON formed as
 
     {
-        'skos-prefLabel':'Your Platform Name'
+        "skos:prefLabel":"Your Platform Name"
     }
 
 # Title Cross-Referencing (And CoReferencing)
