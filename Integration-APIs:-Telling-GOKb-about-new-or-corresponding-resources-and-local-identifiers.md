@@ -25,7 +25,7 @@ May be pushed to /gokb/integration/assertJsonLdOrg. This endpoint accepts a HTTP
                 "http://www.w3.org/2002/07/owl#Thing" ,
                 "http://schema.org/Organization"
             ]
-        } ,
+        }
 
 Then integration API will attempt identifier and normalised name matching. If matched, any identifiers will be added to the identified record, otherwise a new Org record will be created. The directory https://github.com/openlibraryenvironment/gokb/tree/master/linkedData/orgsHarvest/ncsuONLD contains details of one way the NCSU Linked data may be synchronized with GOKb by parsing the export file and pushing records into GOKb via this interface.
 
@@ -55,7 +55,7 @@ Another endpoint for trusted sources to send much more detailed information is `
                "value": "http://id.loc.gov/authorities/names/no94017076.html"
             }
         ],
-        roles : ["Publisher", "Content Provider", ...]
+        roles : ["Publisher", "Content Provider"]
     }
 
 # Platforms
