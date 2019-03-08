@@ -31,7 +31,7 @@ Target: `https://gokb.org/gokb/api/find?`
 
 ### General search fields
 
-| Field Name    | Value Range/Pattern                                                                                         | DB Equivalent       |
+| Parameter    | Value Range/Pattern                                                                                         | DB Equivalent       |
 |---------------|-------------------------------------------------------------------------------------------------------------|---------------------|
 | name          | -                                                                                                           | name                |
 | altname       | -                                                                                                           | variantNames        |
@@ -47,7 +47,7 @@ Target: `https://gokb.org/gokb/api/find?`
 
 ### Component-specific fields
 
-| Field Name    | Value Range/Pattern                                                                                             | Component Type(s)                             | DB Equivalent         |
+| Parameter    | Value Range/Pattern                                                                                             | Component Type(s)                             | DB Equivalent         |
 |---------------|-----------------------------------------------------------------------------------------------------------------|-----------------------------------------------|-----------------------|
 | provider      | -                                                                                                               | Package                                       | provider.name         |
 | publisher     | {OID*}                                                                                                          | JournalInstance BookInstance DatabaseInstance | currentPublisher      |
