@@ -36,7 +36,7 @@ Target: `https://gokb.org/gokb/api/find?`
 | name          | -                                                                                                           | name                |
 | altname       | -                                                                                                           | variantNames        |
 | label         | -                                                                                                           | name+variantNames   |
-| componentType | Package, JournalInstance, BookInstance, DatabaseInstance, Platform, Org, TitleInstancePackagePlatform/TIPP  | class.simpleName    |
+| componentType | Package, Title, Journal, Book, Database, Platform, Org, TIPP  | niceName    |
 | uuid          | -                                                                                                           | uuid                |
 | status        | Current, Retired, Expected, Deleted (Repeatable)                                                                        | status.value        |
 | identifier    | {identifier value} or {namespace},{identifier value}                                                        | ids                 |
@@ -50,12 +50,13 @@ Target: `https://gokb.org/gokb/api/find?`
 | Parameter    | Value Range/Pattern                                                                                             | Component Type(s)                             | DB Equivalent         |
 |---------------|-----------------------------------------------------------------------------------------------------------------|-----------------------------------------------|-----------------------|
 | provider      | -                                                                                                               | Package                                       | provider.name         |
-| publisher     | {OID*}                                                                                                          | JournalInstance BookInstance DatabaseInstance | currentPublisher      |
+| publisher     | {OID*} or {uuid}                                                                                                         | TitleInstance JournalInstance BookInstance DatabaseInstance | currentPublisher      |
 | listStatus    | Checked, In Progress                                                                                            | Package                                       | listStatus            |
-| linkedPackage       | {OID*}                                                                                                          | TIPP                                          | pkg                   |
-| linkedTitle         | {OID*}                                                                                                          | TIPP                                          | title                 |
+| linkedPackage       | {OID*} or {uuid}                                                                                                         | TIPP                                          | pkg                   |
+| linkedTitle         | {OID*} or {uuid}                                                                                                        | TIPP                                          | title                 |
 | role          | Licensor, Broker, Vendor, Content Provider, Platform Provider, Issuing Body, Imprint, Licensee, Publisher, Host | Org                                           | roles (name)          |
 | curatoryGroup | -                                                                                                               | Package Platform                              | curatoryGroups (name) |
+| platform | {OID*} or {uuid} | TIPP Package | hostPlatform/nominalPlatform
 
 * OID: The Object ID consist of the class name of the object and its database ID, i.e.: org.gokb.cred.Org:12345
 
