@@ -175,7 +175,6 @@ Validation failed:
     {
        "result": "ERROR",
        "message": "[ValidationException.getMessage()]",
-       "exception": "ValidationException.toString()",
        "baddata": [ingested JSON object]
     }
 
@@ -197,7 +196,6 @@ Unknown exception:
        "result": "ERROR",
        "message": "There was an error trying to reference title '${titleObj.name}'",
        "baddata": [ingested JSON object],
-       "exception": "Exception.toString()",
     }
 
 # Package Cross-Referencing
@@ -367,5 +365,4 @@ General Exception:
     {
       "result": "ERROR",
       "message": "Package referencing failed with exception!",
-      "exception": "Exception.toString()"
     }
