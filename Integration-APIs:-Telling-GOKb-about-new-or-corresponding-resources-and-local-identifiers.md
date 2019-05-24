@@ -167,36 +167,24 @@ Success:
        "result": "OK",
        "message": "Created/looked up title ${title.id}",
        "cls": "[title.class.name]",
-       "titleId": [title.id]
+       "titleId": [title.id],
+       "uuid": [title.uuid]
     }
 
-Validation failed:
+Failure states always consist of the following fields:
 
     {
        "result": "ERROR",
-       "message": "[ValidationException.getMessage()]",
+       "message": "[error message]",
        "baddata": [ingested JSON object]
     }
 
-Error when cross-referencing title (after successful pre-validation):
+Depending on the type of error, the result object may also contain the following fields:
 
-    {
-       "result": "ERROR",
-       "message": "Cross Reference Title failed: [ingested JSON object]",
-       "baddata": [ingested JSON object],
-       "errors": [
-                    "Error message #1",
-                    "Error message #2"
-                 ]
-    }
-
-Unknown exception:
-
-    {
-       "result": "ERROR",
-       "message": "There was an error trying to reference title '${titleObj.name}'",
-       "baddata": [ingested JSON object],
-    }
+- **errors** (array) – An array containing objects of validation errors
+- **titleId** (int) – The id of the resulting title that was matched/created
+- **uuid** (string) – The uuid of the resulting title that was matched/created
+- **cls** (string) - The class name of the resulting title that was matched/created
 
 # Package Cross-Referencing
 
