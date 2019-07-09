@@ -13,15 +13,30 @@ POST ./rest/login
       "password": "?"
     }
 ## Response
+Status Code: 200
+  
     {
-      "username":"?",
-      "roles":[?],
+      "username": "?",
+      "expires_in": 3600,
+      "roles":["?"],
       "token_type":"Bearer",
-      "access_token": "?"
+      "access_token": "?",
+      "refresh_token": "?"
     }
 
-# REFRESH TOKEN
+Status Code: 401  
 
+    -
+
+# REFRESH TOKEN
+## Request 
+POST ./oauth/access_token
+### Query String Parameters:
+    grant_type=refresh_token
+    refresh_token="?"
+## Response
+see LOGIN
+  
 # LOGOUT
 GET ./logoff  
 ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)Should also be a POST, not a GET.
