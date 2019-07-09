@@ -1,40 +1,45 @@
-# LOGIN
+# GENERAL
+* 
+
+# LOGIN ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
 ## Request 
 POST ./rest/login
 ### Request Payload:
-`{
-  "username": "?",
-  "password": "?"
-}`
+    {
+      "username": "?",
+      "password": "?"
+    }
 ## Response
-{
-  "username":"?",
-  "roles":[?],
-  "token_type":"Bearer",
-  "access_token": "?"
-}
+    {
+      "username":"?",
+      "roles":[?],
+      "token_type":"Bearer",
+      "access_token": "?"
+    }
 
 # REFRESH TOKEN
 
-# LOGOFF
-url logoff
+# LOGOUT
+GET ./logoff
 
-# REGISTER
 
-# PROFILE
+# REGISTER ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
+
+# Load Profile
 GET ./home/profile
 Query String Parameters: format: json
 ## Response
-{
-  "id": ?,
-  "username": "?",
-  "displayName": "?",
-  "email": "?",
-  "curatoryGroups": [
-     {
-        "name": "?",
-        "id": ?,
-        "uuid": "?"
-     }
-  ]
-}
+    {
+      "id": ?,
+      "username": "?",
+      "displayName": "?",
+      "email": "?",
+      "curatoryGroups": [
+         {
+           "name": "?",
+           "id": ?,
+           "uuid": "?"
+         }
+      ]
+    }
+
