@@ -23,7 +23,8 @@ POST ./rest/login
 # REFRESH TOKEN
 
 # LOGOUT
-GET ./logoff
+GET ./logoff  
+![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)Should also be a POST, not a GET.
 ## Response
 No Response, instead we get redirected to /.
 
