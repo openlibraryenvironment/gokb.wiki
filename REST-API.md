@@ -1,6 +1,8 @@
 # GENERAL
 * Request Header should contain `Accept: application/json`
 * `Authorization: Bearer` with the token from login has to be set to use the API.
+* ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png) marks implemented methods.
+* ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) marks not yet implemented or wrong implemented methods.
 
 # LOGIN ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
 ## Request 
@@ -41,7 +43,7 @@ Query String Parameters: format: json
            "name": "?",
            "id": ?,
            "uuid": "?"
-         }
+         }, ...
       ]
     }
 
