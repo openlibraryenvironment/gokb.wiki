@@ -28,7 +28,7 @@ Status Code: 401
 
     -
 
-# REFRESH TOKEN
+# REFRESH TOKEN ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
 ## Request 
 POST ./oauth/access_token
 ### Query String Parameters:
@@ -39,9 +39,9 @@ see LOGIN
   
 # LOGOUT
 GET ./logoff  
-![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)Should also be a POST, not a GET.
+![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) should be a POST, not a GET.
 ## Response
-No Response, instead we get redirected to /.
+![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) No Response, instead we get redirected to /.
 
 # REGISTER ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
 
