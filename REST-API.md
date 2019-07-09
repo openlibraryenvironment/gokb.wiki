@@ -1,5 +1,5 @@
 # GENERAL
-* 
+* Authorization: Bearer
 
 # LOGIN ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
 ## Request 
