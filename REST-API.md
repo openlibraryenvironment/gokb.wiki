@@ -1,5 +1,6 @@
 # GENERAL
-* Authorization: Bearer
+* Request Header should contain `Accept: application/json`
+* `Authorization: Bearer` with the token from login has to be set to use the API.
 
 # LOGIN ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
 ## Request 
@@ -21,7 +22,8 @@ POST ./rest/login
 
 # LOGOUT
 GET ./logoff
-
+## Response
+No Response, instead we get redirected to /.
 
 # REGISTER ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
 
