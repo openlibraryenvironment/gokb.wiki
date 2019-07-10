@@ -6,14 +6,14 @@
 
 # LOGIN ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
 ## Request 
-POST ./rest/login
+    POST ./rest/login
 ### Request Payload:
     {
       "username": "?",
       "password": "?"
     }
 ## Response
-Status Code: 200
+    Status Code: 200
   
     {
       "username": "?",
@@ -24,13 +24,13 @@ Status Code: 200
       "refresh_token": "?"
     }
 
-Status Code: 401  
+    Status Code: 401  
 
     -
 
 # REFRESH TOKEN ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
 ## Request 
-POST ./oauth/access_token
+    POST ./oauth/access_token
 ### Query String Parameters:
     grant_type=refresh_token
     refresh_token="?"
@@ -39,7 +39,7 @@ see LOGIN
   
 # LOGOUT
 ## Request 
-GET ./logoff  
+    GET ./logoff  
 ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) should be a POST, not a GET.
 ## Response
 ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) No Response, instead we get redirected to /.
@@ -49,7 +49,7 @@ GET ./logoff
 ## Response
 
 # Load Profile
-GET ./home/profile
+    GET ./home/profile
 Query String Parameters: format: json
 ## Response
     {
