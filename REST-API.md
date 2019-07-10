@@ -38,12 +38,15 @@ POST ./oauth/access_token
 see LOGIN
   
 # LOGOUT
+## Request 
 GET ./logoff  
 ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) should be a POST, not a GET.
 ## Response
 ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) No Response, instead we get redirected to /.
 
 # REGISTER ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
+## Request 
+## Response
 
 # Load Profile
 GET ./home/profile
