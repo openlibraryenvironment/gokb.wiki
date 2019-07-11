@@ -1,6 +1,6 @@
 # GENERAL
 * Request Header should contain `Accept: application/json`
-* `Authorization: Bearer` with the token from login has to be set to use the API.
+* `Authorization: Bearer` with the token from login has to be set to use the API - except register/login.
 * ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png) marks implemented methods.
 * ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) marks not yet implemented or wrong implemented methods.
 
@@ -45,9 +45,18 @@ see LOGIN
 ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) No Response, instead we get redirected to /.
 
 # REGISTER ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
-## Request 
+## Request
+    {
+      "username": "?",
+      "email":"?",
+      "password":"?",
+      "password2":"?"
+    }
 ## Response
-
+    Status Code: 200
+  
+    Status Code: 400
+  
 # Load Profile
     GET ./home/profile
 Query String Parameters: format: json
