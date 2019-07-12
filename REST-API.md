@@ -13,11 +13,12 @@ the API - except LOGIN/REGISTER
 * ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png) marks implemented methods
 * ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) marks not yet implemented or wrong implemented methods
 
+<!--------------------------------------------------------------------------------------------------------------------->
 # LOGIN ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
 ## Request 
     POST ./rest/login
 ### Request Payload
-````
+````sear
 {
   "username": "?",
   "password": "?"
@@ -88,7 +89,8 @@ Status Code: 200
 ````
 Status Code: 400
 ````
-  
+
+<!--------------------------------------------------------------------------------------------------------------------->  
 # Load Profile
 ## Request 
 ````
@@ -168,27 +170,11 @@ format=json
 ````
 Status Code: 200
 ````
-
-
-
-
-
-
-
-
-***
-Template below
-***
-![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
-![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
-# Load/Create/Update ...
+<!--------------------------------------------------------------------------------------------------------------------->
+# Load User
 ## Request 
 ````
-GET/POST/PUT ./?
-````
-### Query String Parameters/Request Payload
-````
-format=json
+GET ./rest/users/<id>
 ````
 ## Response
 ````
@@ -197,5 +183,161 @@ Status Code: 200
 {
 }
 ````
+# Create User
+## Request 
+````
+POST ./rest/users
+````
+### Request Payload
+````
+````
+## Response
+````
+Status Code: 201
+
+Location: ./rest/users/<id>
+````
+# Update User 
+## Request 
+````
+PUT ./rest/users/<id>
+````
+### Request Payload
+````
+````
+## Response
+````
+Status Code: 200
+````
+
+<!--------------------------------------------------------------------------------------------------------------------->
+# Load Package
+## Request 
+````
+GET ./rest/packages/<id>
+````
+## Response
+````
+Status Code: 200
+````
+# Create Package
+## Request 
+````
+POST ./rest/packages
+````
+### Request Payload
+````
+````
+## Response
+````
+Status Code: 201
+
+Location: ./rest/packages/<id>
+````
+# Update Package
+## Request 
+````
+PUT ./rest/packages/<id>
+````
+### Request Payload
+````
+````
+## Response
+````
+Status Code: 200
+````
+<!--------------------------------------------------------------------------------------------------------------------->
+
+<!--------------------------------------------------------------------------------------------------------------------->
+# Load Identifier
+## Request 
+````
+GET ./rest/identifiers/<id>
+````
+## Response
+````
+Status Code: 200
+````
+# Create Identifier
+## Request 
+````
+POST ./rest/identifiers
+````
+### Request Payload
+````
+````
+## Response
+````
+Status Code: 201
+
+Location: ./rest/identifiers/<id>
+````
+# Update Identifier
+## Request 
+````
+PUT ./rest/identifiers/<id>
+````
+### Request Payload
+````
+````
+## Response
+````
+Status Code: 200
+````
+<!--------------------------------------------------------------------------------------------------------------------->
+
+Organization
+Platform
+Provider
+Title
+Review
+Curatory Group
+
+
+
+
+<!---
+![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
+![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
+
+# Load User
+## Request 
+````
+GET ./rest/users/<id>
+````
+## Response
+````
+Status Code: 200
+
+{
+}
+````
+# Create User
+## Request 
+````
+POST ./rest/users
+````
+### Request Payload
+````
+````
+## Response
+````
+Status Code: 201
+
+Location: ./rest/users/<id>
+````
+# Update User 
+## Request 
+````
+PUT ./rest/users/<id>
+````
+### Request Payload
+````
+````
+## Response
+````
+Status Code: 200
+````
 
 https://www.predic8.de/post-put-patch-beispiel.htm
+--->
