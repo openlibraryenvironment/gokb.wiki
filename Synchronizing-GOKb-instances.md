@@ -41,4 +41,3 @@ During or after a run of each script, additional fields may be written to these 
 
 ## Update mode
 Each script may be run with the parameter `--update` to only request data that has been changed after the last successful run (config value `lastRun`). This is useful for continuous synchronization with another instance, as it avoids unnecessary API calls.
-
