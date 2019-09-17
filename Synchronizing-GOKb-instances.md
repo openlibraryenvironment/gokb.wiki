@@ -18,8 +18,9 @@ It's probably best to clone the source repository to get the scripts
 git clone https://github.com/openlibraryenvironment/gokb.git
 cd scripts
 ```
-## Configuration
+If you are running the scripts for the first time, grape will download all required dependencies. This may take a moment... Eventually you should see status messages downloading blocks of data and then a series of 200 OK responses showing that data is being loaded.
 
+## Configuration
 Each of the four main sync scripts (`sync_gokb_orgs.groovy`, `sync_gokb_platforms.groovy`, `sync_gokb_titles.groovy` & `sync_gokb_packages.groovy`) supports the usage of a separate configuration file to override the default values (which include sending the data to a `localhost` instance). The files must be in the same folder and the naming of each config file is determined by the pattern `sync-gokb-{'orgs'|'platforms'|'titles'|'packages'}-cfg.json`. A full configuration would look like this:
 
 ```
