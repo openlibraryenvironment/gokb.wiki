@@ -20,7 +20,7 @@ cd scripts
 ```
 ## Configuration
 
-Each of the four main sync scripts (`sync_gokb_orgs.groovy`,`sync_gokb_platforms.groovy`,`sync_gokb_titles.groovy` & `sync_gokb_packages.groovy`) supports the usage of a separate configuration file to override the default values (which include sending the data to a `localhost` instance). The files must be in the same folder and the naming of each config file is determined by the pattern `sync-gokb-{'orgs'|'platforms'|'titles'|'packages'}-cfg.json`. A full configuration would look like this:
+Each of the four main sync scripts (`sync_gokb_orgs.groovy`, `sync_gokb_platforms.groovy`, `sync_gokb_titles.groovy` & `sync_gokb_packages.groovy`) supports the usage of a separate configuration file to override the default values (which include sending the data to a `localhost` instance). The files must be in the same folder and the naming of each config file is determined by the pattern `sync-gokb-{'orgs'|'platforms'|'titles'|'packages'}-cfg.json`. A full configuration would look like this:
 
 ```
 {
