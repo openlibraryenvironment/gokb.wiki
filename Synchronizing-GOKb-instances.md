@@ -16,7 +16,6 @@ It's probably best to clone the source repository to get the scripts
 
 ```
 git clone https://github.com/openlibraryenvironment/gokb.git
-git checkout development
 cd scripts
 ```
 ## Configuration
