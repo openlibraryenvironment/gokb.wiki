@@ -31,7 +31,7 @@ Each of the four main sync scripts (`sync_gokb_orgs.groovy`, `sync_gokb_platform
   "sourceBase":"http(s)://source.url/"
 }
 ```
-**Important:** _The script currently works under the assumption that both GOKb applications are hosted at the '/gokb/' webapp endpoint. If this is not the case for either side, further changes have to be made to the methods of the scripts itself._
+**Important:** _The script currently works under the assumption that both GOKb applications are hosted at the '/gokb/' webapp endpoint. If this is not the case for either side, the config values `sourceContext` and `targetContext` can be used to modify this behaviour (so the value '/' would denote the app running under the main context)_
 
 During or after a run of each script, additional fields may be written to these files:
 
