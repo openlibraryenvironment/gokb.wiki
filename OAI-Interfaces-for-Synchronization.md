@@ -1,10 +1,11 @@
 # OAI
 
-The basic service can be found at the URL /oai of the installed system. For example if the live GOKb system is hosted at [https://gokb.openlibraryfoundation.org/gokb/] then the OAI endpoint will be [https://gokb.openlibraryfoundation.org/gokb/oai]. Rendered as HTML this page will give brief links to actual OAI verbs (And should be regarded as the canonical source of information for those consuming the API). Three high level configurations are currently available
+The basic service can be found at the URL /oai of the installed system. For example if the live GOKb system is hosted at [https://gokb.org/gokb/](https://gokb.org/gokb/) then the OAI endpoint will be [https://gokb.org/gokb/oai](https://gokb.org/gokb/oai). Rendered as HTML this page will give brief links to actual OAI verbs (And should be regarded as the canonical source of information for those consuming the API). Four high level configurations are currently available
 
 * https://gokb.org/gokb/oai/index/packages - For packages
 * https://gokb.org/gokb/oai/index/titles - For titles
 * https://gokb.org/gokb/oai/index/orgs - For orgs
+* https://gokb.org/gokb/oai/index/platforms - For platforms
 
 The system currently supports two metadata prefixes - oai_dc and gokb. example listRecord calls are:
 
