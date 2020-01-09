@@ -94,14 +94,14 @@ Status Code: 400
 # Load Profile
 ## Request 
 ````
-GET ./home/profile
+GET ./rest/profile
 ````
-### Query String Parameters
+### Header Settings
 ````
-format=json
+accept : application/json
+authorization : Bearer <valid_access_token>
 ````
 ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
-We should check, if we could get rid of this parameter simply by using the header.    
 ## Response
 ````
 Status Code: 200
