@@ -15,7 +15,9 @@ Target: `https://gokb.org/gokb/api/find?`
 | status        | Current, Retired, Expected, Deleted (Repeatable)                                                                        | status.value        |
 | identifier    | {identifier value} or {namespace},{identifier value}                                                        | ids                 |
 | id            | {OID*}                                                                                                      | logEntityId         |
-| sortname      | -                                                                                                           | name (not analyzed) |
+| sort      | -                                                                                                           | name (not analyzed) |
+| changedSince | `yyyy-MM-dd HH:mm:ss`  or `yyyy-MM-dd`| lastUpdated
+| changedBefore | `yyyy-MM-dd HH:mm:ss`  or `yyyy-MM-dd`| lastUpdated
 
 * OID: The Object ID consist of the class name of the object and its database ID, i.e.: org.gokb.cred.Org:12345
 
@@ -23,13 +25,15 @@ Target: `https://gokb.org/gokb/api/find?`
 
 | Parameter    | Value Range/Pattern                                                                                             | Component Type(s)                             | DB Equivalent         |
 |---------------|-----------------------------------------------------------------------------------------------------------------|-----------------------------------------------|-----------------------|
-| provider      | -                                                                                                               | Package                                       | provider.name         |
-| publisher     | {OID*} or {uuid}                                                                                                         | TitleInstance JournalInstance BookInstance DatabaseInstance | currentPublisher      |
+| provider      | {OID*}/{uuid}/{name}                                                                                                               | Package                                       | provider        |
+| publisher     | {OID*}/{uuid}/{name}                                                                                                         | TitleInstance JournalInstance BookInstance DatabaseInstance | currentPublisher      |
 | listStatus    | Checked, In Progress                                                                                            | Package                                       | listStatus            |
-| linkedPackage       | {OID*} or {uuid}                                                                                                         | TIPP                                          | pkg                   |
-| linkedTitle         | {OID*} or {uuid}                                                                                                        | TIPP                                          | title                 |
+| linkedPackage/pkg       | {OID*}/{uuid}/{name}                                                                                                         | TIPP                                          | pkg                   |
+| linkedTitle/title        | {OID*}/{uuid}/{name}                                                                                                        | TIPP                                          | title                 |
 | role          | Licensor, Broker, Vendor, Content Provider, Platform Provider, Issuing Body, Imprint, Licensee, Publisher, Host | Org                                           | roles (name)          |
 | curatoryGroup | -                                                                                                               | Package Platform                              | curatoryGroups (name) |
-| platform | {OID*} or {uuid} | TIPP Package | hostPlatform/nominalPlatform
+| platform | {OID*}/{uuid}/{name} | TIPP Package | hostPlatform/nominalPlatform
 
 * OID: The Object ID consist of the class name of the object and its database ID, i.e.: org.gokb.cred.Org:12345
+
+## Result manipulation
