@@ -8,6 +8,8 @@ These APIs allow software agents to extract data from GOKb. OAI Interfaces provi
 
 * [[OAI Interfaces for Synchronization]]
 
+* [[Elasticsearch API]]
+
 * [[Other APIs]]
 
 # Data Submission APIs
