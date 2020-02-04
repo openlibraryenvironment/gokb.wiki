@@ -22,46 +22,26 @@ Returns a JSON response containing a list of all identifier namespaces currently
 }
 ```
 
+# List Curatory Groups
+Target: `https://gokb.org/gokb/api/groups?`
+
+Returns a JSON response containing a list of all curatory groups currently specified in GOKb in the form:
+```
+{
+  "code":"success",
+  "result": [
+    {
+      "id":  1234,
+      "name": "CGName",
+      "editStatus": "Approved",
+      "status": "Current",
+      "uuid": "..."
+    },
+    ...
+  ],
+  "message":""
+}
+```
+
 # Elasticsearch APIs
-There are two endpoints for searching the Elasticsearch index of GOKb. One is used for retrieving components by a wide range of filter methods, the other is geared towards providing results for typeahead. Both endpoints support pagination parameters (`max`, `offset`/`from`).
-
-## Component retrieval ('find')
-
-Target: `https://gokb.org/gokb/api/find?`
-
-### General search fields
-
-| Parameter    | Value Range/Pattern                                                                                         | DB Equivalent       |
-|---------------|-------------------------------------------------------------------------------------------------------------|---------------------|
-| name          | -                                                                                                           | name                |
-| altname       | -                                                                                                           | variantNames        |
-| label         | -                                                                                                           | name+variantNames   |
-| componentType | Package, Title, Journal, Book, Database, Platform, Org, TIPP  | niceName    |
-| uuid          | -                                                                                                           | uuid                |
-| status        | Current, Retired, Expected, Deleted (Repeatable)                                                                        | status.value        |
-| identifier    | {identifier value} or {namespace},{identifier value}                                                        | ids                 |
-| id            | {OID*}                                                                                                      | logEntityId         |
-| sortname      | -                                                                                                           | name (not analyzed) |
-
-* OID: The Object ID consist of the class name of the object and its database ID, i.e.: org.gokb.cred.Org:12345
-
-### Component-specific fields
-
-| Parameter    | Value Range/Pattern                                                                                             | Component Type(s)                             | DB Equivalent         |
-|---------------|-----------------------------------------------------------------------------------------------------------------|-----------------------------------------------|-----------------------|
-| provider      | -                                                                                                               | Package                                       | provider.name         |
-| publisher     | {OID*} or {uuid}                                                                                                         | TitleInstance JournalInstance BookInstance DatabaseInstance | currentPublisher      |
-| listStatus    | Checked, In Progress                                                                                            | Package                                       | listStatus            |
-| linkedPackage       | {OID*} or {uuid}                                                                                                         | TIPP                                          | pkg                   |
-| linkedTitle         | {OID*} or {uuid}                                                                                                        | TIPP                                          | title                 |
-| role          | Licensor, Broker, Vendor, Content Provider, Platform Provider, Issuing Body, Imprint, Licensee, Publisher, Host | Org                                           | roles (name)          |
-| curatoryGroup | -                                                                                                               | Package Platform                              | curatoryGroups (name) |
-| platform | {OID*} or {uuid} | TIPP Package | hostPlatform/nominalPlatform
-
-* OID: The Object ID consist of the class name of the object and its database ID, i.e.: org.gokb.cred.Org:12345
-
-## Typeahead ('suggest')
-
-Target: `https://gokb.org/gokb/api/suggest?`
-
-The suggest endpoint accepts parameters `q`,`componentType` and `status` (repeatable). It searches in the n-grams of the `name` field of indexed components.
+For updated documentation of ES APIs, see [[Elasticsearch API]]
