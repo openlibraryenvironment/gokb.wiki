@@ -179,10 +179,17 @@ Failure states always consist at least of the following fields:
        "baddata": [ingested JSON object]
     }
 
-Possible messages are:
+Possible error messages are:
+* "Validation of title '${titleObj.name}' failed."
+  * Domain class validation failed.
 * "Title `${title.id}` was matched, but could not be updated due to existing errors"
+  * Import data matched an existing title with errors!
 * "Cross Reference of title `${titleObj.name}` failed"
+  * Title was rejected for unknown reasons
+* "There was an error trying to reference title '${titleObj.name}'"
+  * General exception while processing the title!
 * "There was an error while looking up title `${titleObj.name}`. Please check the database for title IDs."
+  * Title could not be uniquely matched (probably due to existing duplicates)
 * "The title was created, but there was an error processing the title history of '`${title.name}`'."
 
 Depending on the type of error, the result object may also contain the following fields:
