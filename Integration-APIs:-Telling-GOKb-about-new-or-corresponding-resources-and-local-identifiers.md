@@ -171,13 +171,19 @@ Success:
        "uuid": [title.uuid]
     }
 
-Failure states always consist of the following fields:
+Failure states always consist at least of the following fields:
 
     {
        "result": "ERROR",
        "message": "[error message]",
        "baddata": [ingested JSON object]
     }
+
+Possible messages are:
+* "Title `${title.id}` was matched, but could not be updated due to existing errors"
+* "Cross Reference of title `${titleObj.name}` failed"
+* "There was an error while looking up title `${titleObj.name}`. Please check the database for title IDs."
+* "The title was created, but there was an error processing the title history of '`${title.name}`'."
 
 Depending on the type of error, the result object may also contain the following fields:
 
@@ -307,7 +313,7 @@ Systems can post a JSON document to `/gokb/integration/crossReferencePackage`. T
 ## Return
 GOKb returns a JSON object containing a report for the package import.
 
-Success:
+**Success:**
 
     {
       "result": "OK",
@@ -315,7 +321,7 @@ Success:
       "pkgId": [package.id]
     }
 
-Validation error(s):
+**Validation error(s):**
 
     {
       "result": "ERROR",
@@ -329,7 +335,41 @@ Validation error(s):
        ]
     }
 
-Upload denied:
+Error messages differ depending on the type of component that failed.
+TitleInstance:
+* "Title information for ${tipp.title.name} is not valid: " + "${title_validation.errors}"
+  * Pre-validation failed
+  * Adds array of `errors` containing error message Strings
+  * Adds `baddata` object containing the request JSON (`tipp.title`)
+* "Title processing failed for title ${tipp.title.name}!"
+  * No title could be identified (probably existing duplicates)
+  * Adds object `data` object containing the request JSON (`tipp`)
+* "Title validation failed for title ${tipp.title.name}!"
+  * Domain class validation failed
+  * Adds array of `errors`
+  * Adds object `data` object containing the request JSON (`tipp`)
+
+Platform:
+* "Platform ${tipp.platform.name} is not valid!"
+* "TIPP platform ${tipp.platform.name} could not be matched/created! Please check for duplicates in GOKb!"
+
+Package:
+* "Problem creating TIPP for title ${tipp.title.name}: Duplicate TIPP or failed Package creation"
+
+TIPP:
+* "TIPP Validation for title ${tipp.title.name} failed: " + "${validation_result.errors}"
+  * Pre-validation failed
+  * Adds array of `errors` containing error message Strings
+  * Adds `baddata` object containing the request JSON (`tipp`)
+* "TIPP Validation failed for title ${tipp.title.name}!"
+  * Domain class validation failed
+  * Adds array of `errors`
+  * Adds object `data` object containing the request JSON (`tipp`)
+* "TIPP creation failed for title ${tipp.title.name}!"
+  * Non-Validation Exception
+  * Adds object `data` object containing the request JSON (`tipp`)
+
+**Upload denied:**
 
     {
       "result": "ERROR",
