@@ -404,7 +404,7 @@ General Exception:
     }
 
 # Asynchronous processing
-For `crossReferenceTitles` (with a supplied array) and `crossReferencePackage` the API behavior can be changed by supplying the request parameter `async=true`. This detaches the API response from the processing work itself and instead instantly returns an json object with `{"job_id": <id>}`. When supplying this id to the endpoint as `/integration/getJobId/<id>`, the current status of the processing job will be returned as follows:
+For `crossReferenceTitles` (with a supplied array) and `crossReferencePackage` the API behavior can be changed by supplying the request parameter `async=true`. This detaches the API response from the processing work itself and instead instantly returns an json object with `{"job_id": <id>}`. When supplying this id to the endpoint as `/integration/getJobInfo/<id>`, the current status of the processing job will be returned as follows:
 
     {
       "description": "<human-readable despription of the job>",
