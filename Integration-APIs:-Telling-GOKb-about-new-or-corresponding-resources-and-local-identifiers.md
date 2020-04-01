@@ -412,4 +412,4 @@ For `crossReferenceTitles` (with a supplied array) and `crossReferencePackage` t
       "finished": true|false
     }
 
-based on the `finished` state, additionally fields are `progress` (containing an integer value of progress percentage), or `job_result` (containing the natural response of the endpoint).
+based on the `finished` state, additionally fields are `progress` (containing an integer value of progress percentage), or `job_result` (containing the natural response of the endpoint) + `endTime`.
