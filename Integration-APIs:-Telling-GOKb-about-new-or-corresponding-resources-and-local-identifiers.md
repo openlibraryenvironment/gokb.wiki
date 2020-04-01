@@ -407,9 +407,9 @@ General Exception:
 For `crossReferenceTitles` (with a supplied array) and `crossReferencePackage` the API behavior can be changed by supplying the request parameter `async=true`. This detaches the API response from the processing work itself and instead instantly returns an json object with `{"job_id": <id>}`. When supplying this id to the endpoint as `/integration/getJobInfo/<id>`, the current status of the processing job will be returned as follows:
 
     {
-      "description": "<human-readable despription of the job>",
-      "startTime": "<Timestamp of the start of processing>",
+      "description": "<human-readable description of the job>",
+      "startTime": "<timestamp of the start of processing>",
       "finished": true|false
     }
 
-based on the `finished` state, additionally fields are `progress` (containing an integer value of progress percentage), or `job_result` (containing the natural response of the endpoint) + `endTime`.
+based on the `finished` state, additionally fields are `progress` (containing an integer value of progress percentage), or `job_result` (containing the natural response of the endpoint) + `endTime` (timestamp of the conclusion of processing).
