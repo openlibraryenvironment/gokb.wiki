@@ -93,7 +93,7 @@ If the record matches an existing platform, its GOKb "core fields" can be update
 
 One challenge in GOKb is to record institutional variant identifiers (For example, UK JUSP Title IDs for counter statistics). GOKb provides an API for maintainers of proprietary identifiers to post records (Which must contain at least one shared common identifier) containing their own local IDs. These IDs will be absorbed into the GOKb record and added to the list of identifiers (Publisher data and a number of other properties may also be enriched using this mechanism). 
 
-Systems can post a single JSON object or an JSON array containing these objects to `/gokb/integration/crossReferenceTitle`. For the array variant the default behavior is to wait for the whole list to be processed until a response is returned, but this can be overridden by the request parameter `async=true` (see [async](#async) for response). Title records are structured as follows:
+Systems can post a single JSON object or an JSON array containing these objects to `/gokb/integration/crossReferenceTitle`. For the array variant the default behavior is to wait for the whole list to be processed until a response is returned, but this can be overridden by the request parameter `async=true` (see [async](#asynchronous-processing) for response). Title records are structured as follows:
 
     {
       "identifiers" : [
@@ -160,7 +160,7 @@ Systems can post a single JSON object or an JSON array containing these objects 
 GOKb will try to match the ingested titles or create them if they do not currently exist. For titles with the `type="Monograph"`, some additional fields are processed: `editionNumber`, `editionDifferentiator`, `editionStatement`, `volumeNumber`, `summaryOfContent`, `firstAuthor`, `firstEditor`, `dateFirstInPrint`, `dateFirstOnline`.
 
 ## Return
-GOKb returns a JSON object or an array of such objects, corresponding to the format used to import the titles (unless [async](#async) is active).
+GOKb returns a JSON object or an array of such objects, corresponding to the format used to import the titles (unless [async](#asynchronous-processing) is active).
 
 Success:
 
@@ -319,7 +319,7 @@ Systems can post a JSON document to `/gokb/integration/crossReferencePackage`. T
     }
 
 ## Return
-GOKb returns a JSON object containing a report for the package import (unless [async](#async) is active).
+GOKb returns a JSON object containing a report for the package import (unless [async](#asynchronous-processing) is active).
 
 **Success:**
 
