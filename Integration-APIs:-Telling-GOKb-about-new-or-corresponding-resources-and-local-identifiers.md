@@ -93,7 +93,7 @@ If the record matches an existing platform, its GOKb "core fields" can be update
 
 One challenge in GOKb is to record institutional variant identifiers (For example, UK JUSP Title IDs for counter statistics). GOKb provides an API for maintainers of proprietary identifiers to post records (Which must contain at least one shared common identifier) containing their own local IDs. These IDs will be absorbed into the GOKb record and added to the list of identifiers (Publisher data and a number of other properties may also be enriched using this mechanism). 
 
-Systems can post a single JSON object or an JSON array containing these objects to `/gokb/integration/crossReferenceTitle`. For the array variant the default behavior is to wait for the whole list to be processed until a response is returned, but this can be overridden by the request parameter `async=true` (see below for response). Title records are structured as follows:
+Systems can post a single JSON object or an JSON array containing these objects to `/gokb/integration/crossReferenceTitle`. For the array variant the default behavior is to wait for the whole list to be processed until a response is returned, but this can be overridden by the request parameter `async=true` (see [async](#async) for response). Title records are structured as follows:
 
     {
       "identifiers" : [
@@ -406,10 +406,10 @@ General Exception:
 # Asynchronous processing
 For `crossReferenceTitles` (with a supplied array) and `crossReferencePackage` the API behavior can be changed by supplying the request parameter `async=true`. This detaches the API response from the processing work itself and instead instantly returns an json object with `{"job_id": <id>}`. When supplying this id to the endpoint as `/integration/getJobId/<id>`, the current status of the processing job will be returned as follows:
 
-   {
-     "description": "<human-readable despription of the job>",
-     "startTime": "<Timestamp of the start of processing>",
-     "finished": true|false
-   }
+    {
+      "description": "<human-readable despription of the job>",
+      "startTime": "<Timestamp of the start of processing>",
+      "finished": true|false
+    }
 
 based on the `finished` state, additionally fields are `progress` (containing an integer value of progress percentage), or `job_result` (containing the natural response of the endpoint).
