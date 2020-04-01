@@ -93,7 +93,7 @@ If the record matches an existing platform, its GOKb "core fields" can be update
 
 One challenge in GOKb is to record institutional variant identifiers (For example, UK JUSP Title IDs for counter statistics). GOKb provides an API for maintainers of proprietary identifiers to post records (Which must contain at least one shared common identifier) containing their own local IDs. These IDs will be absorbed into the GOKb record and added to the list of identifiers (Publisher data and a number of other properties may also be enriched using this mechanism). 
 
-Systems can post a single JSON object or an JSON array containing these objects to /gokb/integration/crossReferenceTitle structured as
+Systems can post a single JSON object or an JSON array containing these objects to `/gokb/integration/crossReferenceTitle`. For the array variant the default behavior is to wait for the whole list to be processed until a response is returned, but this can be overridden by the request parameter `async=true` (see below for response). Title records are structured as follows:
 
     {
       "identifiers" : [
@@ -110,6 +110,7 @@ Systems can post a single JSON object or an JSON array containing these objects 
       "medium" : "Journal",
       "type" : "Serial",
       "name" : "The Title",
+      "variantNames": ["Variant Title", "Another Variant"]
       "publishedFrom" : "1982-01-01",
       "publishedTo" : "",
       "publisher_history" : [
@@ -156,10 +157,10 @@ Systems can post a single JSON object or an JSON array containing these objects 
       ]
     }
 
-GOKb will try to match the ingested titles or create them if they do not currently exist.
+GOKb will try to match the ingested titles or create them if they do not currently exist. For titles with the `type="Monograph"`, some additional fields are processed: `editionNumber`, `editionDifferentiator`, `editionStatement`, `volumeNumber`, `summaryOfContent`, `firstAuthor`, `firstEditor`, `dateFirstInPrint`, `dateFirstOnline`.
 
 ## Return
-GOKb returns a JSON object or an array of such objects, corresponding to the format used to import the titles. 
+GOKb returns a JSON object or an array of such objects, corresponding to the format used to import the titles (unless [async](#async) is active).
 
 Success:
 
@@ -201,7 +202,7 @@ Depending on the type of error, the result object may also contain the following
 
 # Package Cross-Referencing
 
-Packages can be referenced via the integration API as well. The required JSON structure is closely related to the internal package data model. If the supplied package already exists in the GOKb instance, it will apply an update to this package. If the matched package has Curatory Groups attached to it, the user sending the update must be part of at least one of those groups as well. Otherwise, the API will return status 403 and a message explaining the error. If TIPPs of the existing package are not present in the update, their status will be set to `Retired`.
+Packages can be referenced via the integration API as well. The required JSON structure is closely related to the internal package data model. If the supplied package already exists in the GOKb instance, it will apply an update to this package. If the matched package has Curatory Groups attached to it, the user sending the update must be part of at least one of those groups as well. Otherwise, the API will return status 403 and a message explaining the error. If TIPPs of the existing package are not present in the update, their status will be set to `Retired` by default. This behavior can be overridden by supplying the request parameter `addOnly=true`.
 
 Systems can post a JSON document to `/gokb/integration/crossReferencePackage`. These object consist of a `packageHeader` object as well as an array ob TIPP objects. The packageHeader contains information relevant to the whole package, where only the package name itself is required information. The TIPP objects contain platform information (which will be the same as the package platform in most cases), title references shortened to only their title and identifiers, as well as an array with one or more coverage statements.
 
@@ -318,7 +319,7 @@ Systems can post a JSON document to `/gokb/integration/crossReferencePackage`. T
     }
 
 ## Return
-GOKb returns a JSON object containing a report for the package import.
+GOKb returns a JSON object containing a report for the package import (unless [async](#async) is active).
 
 **Success:**
 
@@ -401,3 +402,14 @@ General Exception:
       "result": "ERROR",
       "message": "Package referencing failed with exception!",
     }
+
+# Asynchronous processing
+For `crossReferenceTitles` (with a supplied array) and `crossReferencePackage` the API behavior can be changed by supplying the request parameter `async=true`. This detaches the API response from the processing work itself and instead instantly returns an json object with `{"job_id": <id>}`. When supplying this id to the endpoint as `/integration/getJobId/<id>`, the current status of the processing job will be returned as follows:
+
+   {
+     "description": "<human-readable despription of the job>",
+     "startTime": "<Timestamp of the start of processing>",
+     "finished": true|false
+   }
+
+based on the `finished` state, additionally fields are `progress` (containing an integer value of progress percentage), or `job_result` (containing the natural response of the endpoint).
