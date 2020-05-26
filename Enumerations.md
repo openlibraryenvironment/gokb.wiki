@@ -1,5 +1,5 @@
 # Enumerations
-GOKb exposes many different types as enumerations (enums) via its REST API. This page aims to provide an up-to-date reference for all relevant values.
+GOKb exposes many different types as enumerations via its REST API. This page aims to provide an up-to-date reference for all relevant values.
 
 ## All Components
 Endpoints: `/orgs`, `/platforms` `/titles`, `/packages`, `/tipps`
