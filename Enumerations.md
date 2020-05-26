@@ -115,17 +115,6 @@ Endpoints: `/platforms`
 - Admin
 - Host
 
-## Review Request
-Endpoints: `/reviews`
-
-`status`
-- Closed
-- Deleted
-- Open	
-
-`stdDesc`
-- RR Standard Desc 1
-
 ## Source
 Endpoints: `/sources`
 
@@ -138,14 +127,6 @@ Endpoints: `/sources`
 - FTP
 - HTTP Url
 - Other
-
-## Coverage Statements
-Endpoints: `/tipps`
-
-`coverageDepth`
-- Abstracts
-- Fulltext
-- Selected Articles
 
 ## Title Instances
 Endpoints: `/titles`
