@@ -15,18 +15,6 @@ Endpoints: `/orgs`, `/platforms` `/titles`, `/packages`, `/tipps`
 - Expected
 - Retired
 
-`variantNames.locale`
-- de
-- en
-- en_GB
-- en_US
-- es
-- fr
-- it
-- la
-- pt
-- ru
-
 `variantNames.variantType`
 - Acronym
 - Authorized
