@@ -12,6 +12,7 @@ The system currently supports two metadata prefixes - oai_dc and gokb. example l
 * [List packages](https://gokb.org/gokb/oai/packages?verb=listRecords&metadataPrefix=gokb)
 * [List Titles](https://gokb.org/gokb/oai/titles?verb=listRecords&metadataPrefix=gokb)
 * [List Orgs](https://gokb.org/gokb/oai/orgs?verb=listRecords&metadataPrefix=gokb)
+* [List Platforms](https://gokb.org/gokb/oai/platforms?verb=listRecords&metadataPrefix=gokb)
 
 getRecord and other OAI verbs are supported, and extensive use is made of resumption tokens. Each configuration returns a different number of records (As packages are large objects, each OAI page returns only three).
 
