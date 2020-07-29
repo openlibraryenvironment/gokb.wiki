@@ -154,6 +154,15 @@ Systems can post a single JSON object or an JSON array containing these objects 
               }
             ]
         }
+      ],
+      "series" : "Some series",
+      "subjecArea" : "Some area",
+      "prices" : [
+        {
+            "type" : "list",
+            "currency" : "EUR",
+            "amount" : 12.93
+        }
       ]
     }
 
