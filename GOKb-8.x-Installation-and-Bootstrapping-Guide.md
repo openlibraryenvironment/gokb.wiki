@@ -35,6 +35,8 @@ v8 is tested against ES 5.6.10. As root::
     wget https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/deb/elasticsearch/5.6.10/elasticsearch-5.6.10.deb
     dpkg --install ./elasticsearch-5.6.10.deb
 
+Sometimes it can be necessary to create the index manually. The index is set in `application.yml` and is, depending on the environment, `gokbg3dev` for development, `gokbg3test` for test, `gokbg3` for production environment.
+
 ### PostgreSQL
 
 GOKb 8 has migrated to PostgreSQL. PostgreSQL can be installed directly or via docker. This document uses a local install.
