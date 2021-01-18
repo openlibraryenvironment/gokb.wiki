@@ -1,8 +1,8 @@
 # Elasticsearch API
 
-Target: `https://gokb.org/gokb/api/find?`
+## Target for specific search: `https://gokb.org/gokb/api/find?`
 
-## General search fields
+### General search fields
 
 | Parameter    | Value Range/Pattern                                                                                         | DB Equivalent       |
 |---------------|-------------------------------------------------------------------------------------------------------------|---------------------|
@@ -21,7 +21,7 @@ Target: `https://gokb.org/gokb/api/find?`
 
 * OID: The Object ID consist of the class name of the object and its database ID, i.e.: org.gokb.cred.Org:12345
 
-## Component-specific fields
+### Component-specific fields
 
 | Parameter    | Value Range/Pattern                                                                                             | Component Type(s)                             | DB Equivalent         |
 |---------------|-----------------------------------------------------------------------------------------------------------------|-----------------------------------------------|-----------------------|
@@ -36,4 +36,19 @@ Target: `https://gokb.org/gokb/api/find?`
 
 * OID: The Object ID consist of the class name of the object and its database ID, i.e.: org.gokb.cred.Org:12345
 
-## Result manipulation
+### Result manipulation
+
+
+***
+
+
+## Target for data dumps: `https://gokb.org/gokb/api/scroll?`
+
+### Search parameters
+
+| Parameter    | Value Range/Pattern                                                                                         | DB Equivalent       |
+|---------------|-------------------------------------------------------------------------------------------------------------|---------------------|
+| componentType | Package, Title, Journal, Book, Database, Platform, Org, TIPP  | niceName    |
+| status        | Current, Retired, Expected, Deleted (Repeatable)                                                                        | status.value        |
+| changedSince | `yyyy-MM-dd HH:mm:ss`  or `yyyy-MM-dd`| lastUpdated
+| changedBefore | `yyyy-MM-dd HH:mm:ss`  or `yyyy-MM-dd`| lastUpdated
