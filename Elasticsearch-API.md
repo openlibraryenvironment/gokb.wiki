@@ -48,7 +48,7 @@
 
 | Parameter    | Value Range/Pattern                                                                                         | DB Equivalent       |
 |---------------|-------------------------------------------------------------------------------------------------------------|---------------------|
-| componentType | Package, Title, Journal, Book, Database, Platform, Org, TIPP  | niceName    |
+| component_type | Package, Title, Journal, Book, Database, Platform, Org, TIPP  | niceName    |
 | status        | Current, Retired, Expected, Deleted (Repeatable)                                                                        | status.value        |
 | changedSince | `yyyy-MM-dd HH:mm:ss`  or `yyyy-MM-dd`| lastUpdated
 | changedBefore | `yyyy-MM-dd HH:mm:ss`  or `yyyy-MM-dd`| lastUpdated
