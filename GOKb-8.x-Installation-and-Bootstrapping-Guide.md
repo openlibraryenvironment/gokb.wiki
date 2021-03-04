@@ -47,6 +47,14 @@ The default app config insulates installers from postgres location by using a do
 
     127.0.0.1 localhost pghost
 
+### languages-microservice
+
+Per default, an instance of [languages-microservice](https://github.com/hbz/languages-microservice) is expected to be running on `localhost:8070`. Presuming, you have Grails 5 installed and using in a shell, you can install it via
+
+    git clone https://github.com/hbz/languages-microservice.git
+    grails run-app
+
+Note: an easy way of running different Grails versions alongside of each other is by managing them via skdman. Please see the [sdkman usage site](http://sdkman.io/usage.html) for further details. 
 
 # Configuration
 
