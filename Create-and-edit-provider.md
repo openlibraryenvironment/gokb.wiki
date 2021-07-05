@@ -1,5 +1,3 @@
-# Create and edit provider
-
 ## Search provider
 
 Search for a provider using the "Provider" menu item on the left menu bar. You can search or filter provider by name, identifier or curator group.
