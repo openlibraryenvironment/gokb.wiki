@@ -25,5 +25,5 @@ The GOKb admins will contact you as soon as the account is set up and you can ge
 
 Access GOKb via the URL https://gokb.org/gokb-ui/. Click on the user icon at the top right and select "Login" to log in. Enter your username and password there.
 
-![GOKB login page](/images/login.png "GOKB login page")
+[[/images/login.png|GOKB login page]]
 

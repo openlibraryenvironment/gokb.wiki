@@ -4,7 +4,7 @@
 
 Search for a provider using the "Provider" menu item on the left menu bar. You can search or filter provider by name, identifier or curator group.
 
-![GOKB search provider](/images/search-provider.png "GOKB search provider")
+[[/images/search-provider.png|GOKB search provider]]
 
 ## Create and edit provider
 
@@ -14,13 +14,13 @@ You can create and edit provider data via web forms.
 
 Create a provider via the menu item "Create provider". Before creating a new provider, please check if it already exists, to avoid duplicate entries in the database.
 
-![GOKB create provider](/images/create-provider.png "GOKB create provider")
+[[/images/create-provider.png|GOKB create provider]]
 
 ### Edit provider
 
 You can edit providers by searching for a provider (see instructions),  selecting the corresponding provider from the results list and clicking the menu item "Edit".
 
-![GOKB edit provider](/images/edit-provider.png "GOKB edit provider")
+[[/images/edit-provider.png|GOKB edit provider]]
 
 Enter the following data here:
 
