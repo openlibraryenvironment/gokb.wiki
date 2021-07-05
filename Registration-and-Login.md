@@ -1,5 +1,3 @@
-# Registration and Login
-
 ## Registration
 
 If you want to create an account in the GOKb, proceed as follows:
