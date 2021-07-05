@@ -1,5 +1,3 @@
-# KBART introduction
-
 KBART stands for "Knowledge Base And Related Tools".
 
 ## Goals:
