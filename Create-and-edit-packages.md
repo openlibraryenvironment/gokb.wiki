@@ -1,5 +1,3 @@
-# Create and edit packages
-
 ## Get and check KBART files
 
 Package and title data are imported into GOKb from KBART files.
