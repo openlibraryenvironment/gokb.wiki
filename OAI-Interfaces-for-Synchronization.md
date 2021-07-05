@@ -10,7 +10,7 @@ The basic service can be found at the URL /oai of the installed system. For exam
 
 The system currently supports two metadata prefixes - oai_dc and gokb. example listRecord calls are:
 
-* [List packages](https://gokb.org/gokb/oai/packages?verb=listRecords&metadataPrefix=gokb)
+* [List packages](https://gokb.org/gokb/oai/packages?verb=listRecords&metadataPrefix=gokb) – [Schema](https://gokb.org/schema/GOKb-Metadata-Schema_v1.pdf)
 * [List TIPPs](https://gokb.org/gokb/oai/tipps?verb=listRecords&metadataPrefix=gokb)
 * [List Titles](https://gokb.org/gokb/oai/titles?verb=listRecords&metadataPrefix=gokb)
 * [List Orgs](https://gokb.org/gokb/oai/orgs?verb=listRecords&metadataPrefix=gokb)
