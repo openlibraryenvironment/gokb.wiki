@@ -76,7 +76,7 @@ GOKb supports the enhancement of KBART with some proprietary fields:
 
 Use the "Packages" menu item on the left menu bar for the search of packages. You can search or filter curatory groups, names of the packages, provider  identifier and status of the package. Select a package from the result list and you will get a detailed view of the package. If the package is assigned to your curatory group, you can edit it.
 
-![GOKB search package](./images/search-package.png "GOKb search package")
+![GOKB search package](/images/search-package.png "GOKb search package")
 
 ## Create a package
 
@@ -89,7 +89,7 @@ The creation and editing of packages is done via web forms.
 
 Add some general information for the package like name, provider and platform.
 
-![GOKB edit package](./images/edit-package-1.png "GOKb edit package")
+![GOKB edit package](/images/edit-package-1.png "GOKb edit package")
 
 + Name: The official name of the package under which it is offered according to the provider. If you want to add data to an existing package, enter the exact name of the package in "Search" field. See [guidelines](./guidelines-for-package-names .md) for naming packages.
 + URL: Add the URL of the website of the package provider.
@@ -102,7 +102,7 @@ Finish this step by selecting the "Next" button.
 
 Add information about the package, identifiers, name and variants.
 
-![GOKB edit package](./images/edit-package-2.png "GOKb edit package")
+![GOKB edit package](/images/edit-package-2.png "GOKb edit package")
 
 + Package type: specify the package type
     * Front File: a current package
@@ -121,7 +121,7 @@ Finish this step by selecting the "Next" button.
 
 Overview of titles within a package.
 
-![GOKB edit package](./images/edit-package-3.png "GOKb edit package")
+![GOKB edit package](/images/edit-package-3.png "GOKb edit package")
 
 + You can search for titles using the search field in header.
 + You can filter titles using the "Status" selection drop-down menu, e.g. only current, retired or deleted titles.
@@ -157,6 +157,6 @@ KBART allows different identifiers for `title_id` column. Select the correspondi
 
 Summary of the selected settings. Please add a curatory group.
 
-![GOKB edit package](./images/edit-package-4.png "GOKb edit package")
+![GOKB edit package](/images/edit-package-4.png "GOKb edit package")
 
 + Curatory group: Select your curator group(s), that will be responsible for maintaining the package. Only selected groups will able to edit and update the package.
