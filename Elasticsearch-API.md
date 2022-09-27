@@ -7,7 +7,7 @@
 | Parameter    | Value Range/Pattern                                                                                         | DB Equivalent       |
 |---------------|-------------------------------------------------------------------------------------------------------------|---------------------|
 | q          | -                                                                                                           | name+altname+suggest+ids (see 'qpars')     |
-| qpars         | Specify fields to be searched via parameter q, e.g. 'primaryUrl' for Platforms. Repeat parameter to provide a list of values                                                                                                             |               |
+| qpars         | Specify fields to be searched via parameter `q`, e.g. `primaryUrl` for Platforms. Repeat parameter to provide a list of values                                                                                                             |               |
 | name          | -                                                                                                           | name                |
 | altname       | -                                                                                                           | variantNames        |
 | label         | -                                                                                                           | name+variantNames   |
