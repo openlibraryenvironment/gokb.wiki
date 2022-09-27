@@ -31,6 +31,7 @@
 | publisher     | {OID*}/{uuid}/{name}                                                                                                         | TitleInstance JournalInstance BookInstance DatabaseInstance | currentPublisher      |
 | listStatus    | Checked, In Progress                                                                                            | Package                                       | listStatus            |
 | contentType   | Journal, Book, Database, Mixed | Package | contentType 
+| primaryUrl   | - | Platform | primaryUrl 
 | linkedPackage/pkg       | {OID*}/{uuid}/{name}                                                                                                         | TIPP                                          | pkg                   |
 | linkedTitle/title        | {OID*}/{uuid}/{name}                                                                                                        | TIPP                                          | title                 |
 | importId | - | TIPP | importId
