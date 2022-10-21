@@ -1,4 +1,4 @@
-# Elasticsearch API
+# Opensearch API
 
 ## Target for specific search: `https://gokb.org/gokb/api/find?`
 
