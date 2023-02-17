@@ -2,7 +2,7 @@ This document explains how to set up a local clean gokb server and synchronise t
 
 # Base Server
 
-These instructions are based on a Ubuntu Server 16.04 LTS 
+These instructions are based on a Ubuntu Server 20.04 LTS 
 
 ## Background
 
@@ -16,26 +16,19 @@ Always worth checking base packages are up to date
 
 ### Java
 
-gokb needs java 8. The Webupd8 team provide  a ppa: https://launchpad.net/~webupd8team/+archive/ubuntu/java
+gokb needs java 8
 
-    sudo add-apt-repository ppa:webupd8team/java
     sudo apt-get update
-    apt-get install oracle-java8-installer
-    ## Accept the license agreement screen
+    sudo apt-get install openjdk-8-jdk
 
 ### Tomcat
 
 The app needs a java container - tomcat is the default deployment choice. See the info at 
-https://www.digitalocean.com/community/tutorials/how-to-install-apache-tomcat-8-on-ubuntu-16-04 for more details.
+https://linuxize.com/post/how-to-install-tomcat-9-on-ubuntu-20-04/ for more details.
 
-### Elasticsearch
+### Opensearch
 
-v8 is tested against ES 5.6.10. As root::
-
-    wget https://download.elastic.co/elasticsearch/release/org/elasticsearch/distribution/deb/elasticsearch/5.6.10/elasticsearch-5.6.10.deb
-    dpkg --install ./elasticsearch-5.6.10.deb
-
-Sometimes it can be necessary to create the index manually. The index is set in `application.yml` and is, depending on the environment, `gokbg3dev` for development, `gokbg3test` for test, `gokbg3` for production environment.
+v8 is tested against Opensearch 1.3. To install, chose the Linux (or Docker) install for the latest 1.x version at https://www.opensearch.org/lines/1x.html.
 
 ### PostgreSQL
 
@@ -46,15 +39,6 @@ GOKb 8 has migrated to PostgreSQL. PostgreSQL can be installed directly or via d
 The default app config insulates installers from postgres location by using a domain name of pghost in the config. If you're using a local install, add pghost to /etc/localhost as follows
 
     127.0.0.1 localhost pghost
-
-### languages-microservice
-
-Per default, an instance of [languages-microservice](https://github.com/hbz/languages-microservice) is expected to be running on `localhost:8070`. Presuming, you have Grails 5 installed and using in a shell, you can install it via
-
-    git clone https://github.com/hbz/languages-microservice.git
-    grails run-app
-
-Note: an easy way of running different Grails versions alongside of each other is by managing them via skdman. Please see the [sdkman usage site](http://sdkman.io/usage.html) for further details. 
 
 # Configuration
 
@@ -79,26 +63,26 @@ As root
 
 You can grab war from github or build yourself locally --
 
-    service tomcat8 stop
-    cd /var/lib/tomcat8/webapps
-    wget https://github.com/openlibraryenvironment/gokb/releases/download/v8.0.1/gokb-8.0.1.war
-    mv gokb-8.0.1.war gokb.war
-    chown tomcat8:tomcat8 gokb.war
+    service tomcat stop
+    cd /opt/tomcat8/webapps
+    wget https://github.com/openlibraryenvironment/gokb/releases/download/v8.24.3/gokb-8.24.3.war
+    mv gokb-8.24.3.war gokb.war
+    chown tomcat:tomcat gokb.war
 
-Tomcat should autodeploy the war. If you downloaded the war as root, the deployment folder should still be owned by tomcat8:tomcat8
+Tomcat should autodeploy the war. If you downloaded the war as root, the deployment folder should still be owned by tomcat:tomcat
 
 ## Startup
 tomcat can be stopped/started as root with
 
-    service tomcat8 start
+    service tomcat start
 
 or later on
 
-    service tomcat8 restart
+    service tomcat restart
 
 ## Validate/Test Installation
 
-Check /var/log/tomcat8/catalina.out for any obvious errors, then check the DB (As root)
+Check /opt/tomcat/logs/catalina.out for any obvious errors, then check the DB (As root)
 
     psql -h pghost --password gokb knowint
         ## Password knowint or your local variant
