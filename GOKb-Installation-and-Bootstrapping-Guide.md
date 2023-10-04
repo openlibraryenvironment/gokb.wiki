@@ -28,11 +28,11 @@ https://linuxize.com/post/how-to-install-tomcat-9-on-ubuntu-20-04/ for more deta
 
 ### Opensearch
 
-v9 is tested against Opensearch 2.3. To install, chose the Linux (or Docker) install for the latest 2.x version at https://www.opensearch.org/lines/1x.html.
+v9 is tested against Opensearch 2.6. To install, chose the Linux (or Docker) install for the latest 2.x version at https://www.opensearch.org/lines/2x.html.
 
 ### PostgreSQL
 
-GOKb 8 has migrated to PostgreSQL. PostgreSQL can be installed directly or via docker. This document uses a local install.
+GOKb 9 uses PostgreSQL. PostgreSQL can be installed directly or via docker. This document uses a local install.
 
     apt-get install postgresql
 
@@ -42,7 +42,7 @@ The default app config insulates installers from postgres location by using a do
 
 # Configuration
 
-The default app configuration is contained in `application.yml` and `application.groovy` in `/grails-app/conf/`. This configuration can be overridden by placing a configuration file 
+The default app configuration is contained in `application.yml` and `application.groovy` in `/grails-app/conf/`.
 
 ## Database Configuration
 As root
