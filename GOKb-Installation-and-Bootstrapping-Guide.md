@@ -2,7 +2,7 @@ This document explains how to set up a local clean gokb server and synchronise t
 
 # Base Server
 
-These instructions are based on a Ubuntu Server 20.04 LTS 
+These instructions are based on a Ubuntu Server 22.04 LTS 
 
 ## Background
 
@@ -16,10 +16,10 @@ Always worth checking base packages are up to date
 
 ### Java
 
-gokb needs java 8
+GOKb v9 needs java 11
 
     sudo apt-get update
-    sudo apt-get install openjdk-8-jdk
+    sudo apt-get install openjdk-11-jdk
 
 ### Tomcat
 
@@ -28,7 +28,7 @@ https://linuxize.com/post/how-to-install-tomcat-9-on-ubuntu-20-04/ for more deta
 
 ### Opensearch
 
-v8 is tested against Opensearch 1.3. To install, chose the Linux (or Docker) install for the latest 1.x version at https://www.opensearch.org/lines/1x.html.
+v9 is tested against Opensearch 2.3. To install, chose the Linux (or Docker) install for the latest 2.x version at https://www.opensearch.org/lines/1x.html.
 
 ### PostgreSQL
 
@@ -64,9 +64,9 @@ As root
 You can grab war from github or build yourself locally --
 
     service tomcat stop
-    cd /opt/tomcat8/webapps
-    wget https://github.com/openlibraryenvironment/gokb/releases/download/v8.24.3/gokb-8.24.3.war
-    mv gokb-8.24.3.war gokb.war
+    cd /opt/tomcat9/webapps
+    wget https://github.com/openlibraryenvironment/gokb/releases/download/v9.0.4/gokb-9.0.4.war
+    mv gokb-9.0.4.war gokb.war
     chown tomcat:tomcat gokb.war
 
 Tomcat should autodeploy the war. If you downloaded the war as root, the deployment folder should still be owned by tomcat:tomcat
@@ -82,7 +82,7 @@ or later on
 
 ## Validate/Test Installation
 
-Check /opt/tomcat/logs/catalina.out for any obvious errors, then check the DB (As root)
+Check /opt/tomcat9/logs/catalina.out for any obvious errors, then check the DB (As root)
 
     psql -h pghost --password gokb knowint
         ## Password knowint or your local variant
