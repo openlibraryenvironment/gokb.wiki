@@ -56,6 +56,12 @@ As root
 
 (These values match the default values in the war file [prod] configuration)
 
+For PostgreSQL Version 15+ 
+    
+    psql
+    GRANT ALL PRIVILEGES ON SCHEMA public TO knowint;
+    \q
+
     
 # Application Install
 
