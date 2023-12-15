@@ -49,7 +49,7 @@ As root
 
     sudo su - postgres
     psql
-    CREATE DATABASE gokbg3;
+    CREATE DATABASE gokb;
     CREATE USER knowint WITH PASSWORD 'knowint';
     GRANT ALL PRIVILEGES ON DATABASE gokb to knowint;
     \q
