@@ -59,7 +59,7 @@ As root
 For PostgreSQL Version 15+ 
     
     psql
-    GRANT ALL PRIVILEGES ON SCHEMA public TO knowint;
+    GRANT CREATE ON SCHEMA public TO knowint;
     \q
 
     
