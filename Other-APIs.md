@@ -43,5 +43,5 @@ Returns a JSON response containing a list of all curatory groups currently speci
 }
 ```
 
-# Elasticsearch APIs
-For updated documentation of ES APIs, see [[Opensearch API]]
+# Opensearch APIs
+For updated documentation of OS APIs, see [[Opensearch API]]
