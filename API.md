@@ -10,6 +10,8 @@ These APIs allow software agents to extract data from GOKb. OAI Interfaces provi
 
 * [[Opensearch API]]
 
+* [[REST API]]
+
 * [[Other APIs]]
 
 # Data Submission APIs
