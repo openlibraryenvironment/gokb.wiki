@@ -10,11 +10,10 @@ the API - except LOGIN/REGISTER
   400 to mark a bad request, 401 for authorization failure
 * use method GET to request a resource, POST to create a resource, 
   PUT/PATCH to update a resource and DELETE to delete a resource
-* ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png) marks implemented methods
-* ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) marks not yet implemented or wrong implemented methods
+implemented methods
 
 <!--------------------------------------------------------------------------------------------------------------------->
-# LOGIN ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
+# LOGIN
 ## Request 
     POST ./rest/login
 ### Request Payload
@@ -40,8 +39,7 @@ Status Code: 200
 Status Code: 401  
 -
 ````
-
-# REFRESH TOKEN ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
+# Refresh
 ## Request 
 ````
 POST ./oauth/access_token
@@ -56,38 +54,6 @@ refresh_token="?"
 ## Response
 see LOGIN
 
-# LOGOUT
-## Request 
-````
-GET ./logoff  
-````
-
-![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) should be a POST, not a GET.
-## Response
-![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png) No Response, instead we get redirected to /.
-
-# REGISTER ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
-## Request
-````
-POST ./rest/register
-````
-### Request Payload
-````
-{
-  "username": "?",
-  "email":"?",
-  "password":"?",
-  "password2":"?"
-}
-````
-## Response
-````
-Status Code: 200
-````
-````
-Status Code: 400
-````
-
 <!--------------------------------------------------------------------------------------------------------------------->  
 # Load Profile
 ## Request 
@@ -99,7 +65,7 @@ GET ./rest/profile
 accept : application/json
 authorization : Bearer <valid_access_token>
 ````
-![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
+
 ## Response
 ````
 Status Code: 200
@@ -116,33 +82,7 @@ Status Code: 200
 }
 ````
 
-# Create Profile ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
-## Request 
-````
-POST ./home/profile
-````
-### Query String Parameters
-````
-format=json
-````
-### Request Payload
-````
-{
-  "email": "?",
-  "curatoryGroups": [
-     {
-       "id": ?
-     }, ...
-  ]
-}
-````
-## Response
-````
-Status Code: 201
-Location: ./home/profile/<id>
-````
-
-# Update Profile ![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
+# Update Profile
 ## Request 
 ````
 PUT ./home/profile/<id>
@@ -278,54 +218,10 @@ Status Code: 200
 ````
 <!--------------------------------------------------------------------------------------------------------------------->
 
-Organization
-Platform
 Provider
+Platform
 Title
+Package
+TitleInstancePackagePlatform (TIPP)
 Review
 Curatory Group
-
-
-
-
-<!---
-![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-ok-apply-icon.png)
-![](http://icons.iconarchive.com/icons/oxygen-icons.org/oxygen/32/Actions-dialog-close-icon.png)
-# Load User
-## Request 
-````
-GET ./rest/users/<id>
-````
-## Response
-````
-Status Code: 200
-{
-}
-````
-# Create User
-## Request 
-````
-POST ./rest/users
-````
-### Request Payload
-````
-````
-## Response
-````
-Status Code: 201
-Location: ./rest/users/<id>
-````
-# Update User 
-## Request 
-````
-PUT ./rest/users/<id>
-````
-### Request Payload
-````
-````
-## Response
-````
-Status Code: 200
-````
-https://www.predic8.de/post-put-patch-beispiel.htm
---->
