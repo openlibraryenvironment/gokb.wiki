@@ -10,5 +10,5 @@ You can delete the existing via `curl -XDELETE 'http://localhost:9200/gokb'`. A 
 
 ## Re-populate the clean index
 
-Log into the app and run Admin -> reset FT indexes
+Log into the app and run Admin -> reset FT indexes. This will delete the table `ftcontrol` so that the app will start reindexing. Alternatively, you can delete table `ftcontrol` manually.
 
