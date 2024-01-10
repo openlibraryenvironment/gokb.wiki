@@ -21,3 +21,5 @@ New indices will be created automatically on App startup.
 
 Log into the app and run Admin -> reset FT indexes. This will delete the table `ftcontrol` so that the app will start reindexing. Alternatively, you can delete table `ftcontrol` manually.
 
+## Alternative way
+Alternatively, you can run the script `/scripts/es_reset <indexname>` with all indices to delete and repopulate the indices. You should check and adapt the path to `es_mapping.json` and `es_settings` in the script if necessary. You still need to delete the content of table `ftcontrol` afterwards. 
