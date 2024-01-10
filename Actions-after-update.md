@@ -6,7 +6,16 @@ If it's possible the database has changed (For example, consolidating duplicate 
 
 ## Clear the old FT indexes
 
-You can delete the existing via `curl -XDELETE 'http://localhost:9200/gokb'`. A new index will be created automatically on App startup.
+You can delete the existing indices via 
+```
+curl -XDELETE 'http://localhost:9200/gokborgs'
+curl -XDELETE 'http://localhost:9200/gokbplatforms'
+curl -XDELETE 'http://localhost:9200/gokbpackages'
+curl -XDELETE 'http://localhost:9200/gokbtitles'
+curl -XDELETE 'http://localhost:9200/gokbtipps'
+```
+
+New indices will be created automatically on App startup.
 
 ## Re-populate the clean index
 
