@@ -16,6 +16,6 @@ The system currently supports two metadata prefixes - oai_dc and gokb. example l
 * [List Orgs](https://gokb.org/gokb/oai/orgs?verb=listRecords&metadataPrefix=gokb)
 * [List Platforms](https://gokb.org/gokb/oai/platforms?verb=listRecords&metadataPrefix=gokb)
 
-getRecord and other OAI verbs are supported, and extensive use is made of resumption tokens. Each configuration returns a different number of records (As packages are large objects, each OAI page returns only three).
+getRecord and other OAI verbs are supported, and extensive use is made of resumption tokens. Each configuration returns a different number of records (As packages are large objects, each OAI page returns only one).
 
-The gokb metadataPrefix is the application specific schema which contains sufficient information for consuming systems like KB+ and OLE to recreate and update local package data.
+The `gokb` metadataPrefix is the application specific schema which contains sufficient information for consuming systems to recreate and update local package data.

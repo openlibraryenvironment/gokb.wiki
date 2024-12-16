@@ -4,7 +4,7 @@ GOKb supports a number of APIs specifically designed to make consuming and integ
 
 #  Data Consuming APIs
 
-These APIs allow software agents to extract data from GOKb. OAI Interfaces provide a standards based synchronization mechanism.. Additionally, most URLs in GOKb support content negotiation and can be used as an API endpoint. We're working towards HATEOAS constraints for the pagination of search results pages. Appropriately authorized systems can send updates by posting the appropriate data to the resource URL.
+These APIs allow software agents to extract data from GOKb. OAI Interfaces provide a standards based synchronization mechanism. Alternatively, the Opensearch API `scoll` endpoint returns records in a more compact JSON format, which also supports further filtering options. REST endpoints are generally used for CRUD operations of single items.
 
 * [[OAI Interfaces for Synchronization]]
 
