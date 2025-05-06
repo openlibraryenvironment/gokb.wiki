@@ -1,8 +1,23 @@
-# Opensearch API
+# Component Types
 
-## Target for specific search: `https://gokb.org/gokb/api/find?`
+The GOKB Opensearch API queries separate indices for several types of components. Specific types can be selected via the parameter `componentType`:
 
-### General search fields
+| ComponentType | Index      | Description                               |
+|---------------|------------|-------------------------------------------|
+| Package       | packages   | Package level metadata like provider, platform and descriptions of content |
+| Org           | orgs       | Provider and publisher references |
+| Platform      | platforms  | Platform information like provider, base URL and access info |
+| TIPP          | tipps      | Package-specific title information like access URL, coverage and KBART identifiers |
+| Title         | titles     | Package-agnostic title instance build from package info and externally referenced data |
+| Book          | titles     | Subset of monographic reference titles |
+| Journal       | titles     | Subset of serial reference titles |
+| Database      | titles     | Subset of database reference titles |
+
+For more information concerning specific record fields, see [[ Opensearch Record Mapping ]].
+
+# Endpoint for specific search: `https://gokb.org/gokb/api/find?`
+
+## General search parameters
 
 | Parameter     | Value Range/Pattern                                                                                                             | DB Equivalent                             |
 |---------------|---------------------------------------------------------------------------------------------------------------------------------|-------------------------------------------|
@@ -22,7 +37,7 @@
 
 * OID: The Object ID consist of the class name of the object and its database ID, i.e.: org.gokb.cred.Org:12345
 
-### Component-specific fields
+## Component-specific parameters
 
 | Parameter         | Value Range/Pattern                                     | Component Type(s)                                           | DB Equivalent                 |
 |-------------------|---------------------------------------------------------|-------------------------------------------------------------|-------------------------------|
@@ -40,17 +55,16 @@
 
 * OID: The Object ID consist of the class name of the object and its database ID, i.e.: org.gokb.cred.Org:12345
 
-### Result manipulation
+## Result manipulation
 
 | Parameter | Value Range/Pattern |
 |-----------|---------------------|
 | sort      | name, lastUpdated   |
 | order     | asc, desc           |
 
+# Endpoint for data dumps: `https://gokb.org/gokb/api/scroll?`
 
-## Target for data dumps: `https://gokb.org/gokb/api/scroll?`
-
-### Search parameters
+## Search parameters
 
 | Parameter     | Value Range/Pattern                                           | DB Equivalent |
 |---------------|---------------------------------------------------------------|---------------|
@@ -59,9 +73,9 @@
 | changedSince  | `yyyy-MM-dd HH:mm:ss`  or `yyyy-MM-dd`                        | lastUpdated   |
 | changedBefore | `yyyy-MM-dd HH:mm:ss`  or `yyyy-MM-dd`                        | lastUpdated   |
 
-As well as these general fields, all component-specific fields may be used as well.
+As well as these general fields, all component-specific parameters may be used as well.
 
-### Result manipulation
+## Result manipulation
 
 | Parameter | Value Range/Pattern |
 |-----------|---------------------|
