@@ -1,4 +1,4 @@
-This document explains how to set up a local clean gokb server and synchronise the data with the live GoKB server. 
+This document explains how to set up a local clean GOKB server and synchronize the data with the live GOKB server. 
 
 # Base Server
 
@@ -103,4 +103,4 @@ For setting up Access Control for the domain classes, see [[Configuring Domain A
 
 # Sync Scripts
 
-For importing data from another GOKb instance, see [[Synchronizing-GOKb-instances]]
+For importing data from another GOKB instance, see [[Synchronizing-GOKB-instances]]
