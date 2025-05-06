@@ -6,4 +6,4 @@
 
 [User Documentation](https://gokb.org/en/documentation/)
 
-[SPA UI Repository](https://github.com/openlibraryenvironment/gokb-ui/)
+[Repository of the new SPA UI](https://github.com/openlibraryenvironment/gokb-ui/)
