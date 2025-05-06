@@ -1,3 +1,5 @@
+# GOKB Development Wiki
+
 [Installation and Bootstrapping](https://github.com/openlibraryenvironment/gokb/wiki/GOKB-Installation-and-Bootstrapping-Guide)
 
 [API Documentation](https://github.com/openlibraryenvironment/gokb/wiki/API)
