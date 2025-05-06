@@ -1,5 +1,5 @@
-# GOKb sync scripts
-For the purpose of synchronizing a (new) GOKb instance with an existing database, this repository comes with multiple Groovy sync scripts. Their purpose is to copy the data rather than create a like-for-like duplicate of the gokb server (With users, curatorial groups, etc, etc). The order is important - we suggest Orgs, Titles, Platforms, Packages
+# GOKB sync scripts
+For the purpose of synchronizing a (new) GOKB instance with an existing database, this repository comes with multiple Groovy sync scripts. Their purpose is to copy the data rather than create a like-for-like duplicate of the gokb server (With users, curatorial groups, etc, etc). The order is important - we suggest Orgs, Titles, Platforms, Packages
 
 ## Setup
 The sync scripts are written using groovysh, sdkman is a handy way to manage groovy and grails installations:
@@ -31,7 +31,7 @@ Each of the four main sync scripts (`sync_gokb_orgs.groovy`, `sync_gokb_platform
   "sourceBase":"http(s)://source.url/"
 }
 ```
-**Important:** _The script currently works under the assumption that both GOKb applications are hosted at the '/gokb/' webapp endpoint. If this is not the case for either side, the config values `sourceContext` and `targetContext` can be used to modify this behaviour (so the value '' would denote the app running under the main context)_
+**Important:** _The script currently works under the assumption that both GOKB applications are hosted at the '/gokb/' webapp endpoint. If this is not the case for either side, the config values `sourceContext` and `targetContext` can be used to modify this behaviour (so the value '' would denote the app running under the main context)_
 
 During or after a run of each script, additional fields may be written to these files:
 
