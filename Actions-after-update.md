@@ -1,4 +1,4 @@
-After updating GOKb, there are  a number of procedures that should be followed
+After updating a deployed GOKB application, there are  a number of procedures that should be followed
 
 # Reset the FT indexes
 
