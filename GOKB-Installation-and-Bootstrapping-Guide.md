@@ -32,7 +32,7 @@ v9 is tested against Opensearch 2.6. To install, chose the Linux (or Docker) ins
 
 ### PostgreSQL
 
-GOKb 9 uses PostgreSQL. PostgreSQL can be installed directly or via docker. This document uses a local install.
+GOKB 9 uses PostgreSQL. PostgreSQL can be installed directly or via docker. This document uses a local install.
 
     apt-get install postgresql
 
