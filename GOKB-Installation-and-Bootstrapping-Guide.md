@@ -16,7 +16,7 @@ Always worth checking base packages are up to date
 
 ### Java
 
-GOKb v9 needs java 11
+GOKB v9 needs java 11
 
     sudo apt-get update
     sudo apt-get install openjdk-11-jdk
@@ -32,7 +32,7 @@ v9 is tested against Opensearch 2.6. To install, chose the Linux (or Docker) ins
 
 ### PostgreSQL
 
-GOKB 9 uses PostgreSQL. PostgreSQL can be installed directly or via docker. This document uses a local install.
+GOKB v9 uses PostgreSQL. PostgreSQL can be installed directly or via docker. This document uses a local install.
 
     apt-get install postgresql
 
