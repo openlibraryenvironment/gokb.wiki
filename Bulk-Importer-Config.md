@@ -1,3 +1,4 @@
+# Config Upload
 A new bulk importer config can be created/updated by system superusers via the endpoint `/bulkImport`. The [Bulk KBART config](https://github.com/openlibraryenvironment/gokb/wiki/Bulk-KBART-Import) can be either provided directly as part of the payload or linked to externally.
 
 `POST /bulkImport/upsertConfig`
@@ -12,6 +13,7 @@ A new bulk importer config can be created/updated by system superusers via the e
 ```
 If a bulk config for the specified `code` already exists, the current config will be overridden (if the user also created the previous config or has superuser status). If no config with the provided code exists, the current user will be set as `owner` of the new config.
 
+# Import Run
 The creation and initial KBART import of all contained packages has to be be manually triggered via
 
 `/bulkImport/runBulkUpdate?code=<code>&async=true`
