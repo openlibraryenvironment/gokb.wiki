@@ -24,6 +24,7 @@ The idea is to provide a config which is able to bundle multiple collections of 
       "package_list": [
       {
         "package_name": "Test Package Bulk One: 2023",
+        "package_uuid": "d43949d8-10c7-4317-b6b2-d7c628aa44b6",
         "package_id_namespace": "test_pkg_ns",
         "package_id": "2481",
         "package_source": "platformX",
