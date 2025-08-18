@@ -1,7 +1,7 @@
 # Config Upload
 A new bulk importer config can be created/updated by system superusers via the endpoint `/bulkImport`. The [Bulk KBART config](https://github.com/openlibraryenvironment/gokb/wiki/Bulk-KBART-Import) can be either provided directly as part of the payload or linked to externally.
 
-`POST /bulkImport/upsertConfig`
+`POST /bulkImport/assertBulkConfig`
 ```
 {
   "code": "<provider-code>",
