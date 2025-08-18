@@ -18,4 +18,4 @@ The creation and initial KBART import of all contained packages has to be be man
 
 `/bulkImport/runBulkUpdate?code=<code>&async=true`
 
-(all imports can be triggered as dry runs only by adding `&dryRun=true`). After the manual run, further automated updating is based on the config values for `frequency` and `active`. This means automated updates could be stopped at a later date for example by posting to `bulkImport/upsertConfig` with `"active": false` and then running `/bulkImport/runBulkUpdate?code=<code>&async=true&dryRun=true` to update the package source configs.
+(all imports can be triggered as dry runs only by adding `&dryRun=true`). After the manual run, further automated updating is based on the config values for `frequency` and `active`. This means automated updates could be stopped at a later date for example by posting to `bulkImport/assertBulkConfig` with `"active": false` and then running `/bulkImport/runBulkUpdate?code=<code>&async=true&dryRun=true` to update the package source configs.
