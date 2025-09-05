@@ -18,7 +18,7 @@ KBART stands for "Knowledge Base And Related Tools".
 
 ## GOKB KBART Endpoint
 
-Each package managed and approved in GOKB can be retrieved via the KBART endpoint:
+Each package in GOKB can be retrieved via the KBART endpoint once its list status has been _Checked_:
 
 `https://gokb.org/gokb/packages/kbart/<GOKB-UUID/ID>`
 
