@@ -16,9 +16,11 @@ KBART stands for "Knowledge Base And Related Tools".
 + [KBART - a publisher'sview (PDF)](https://www.doria.fi/bitstream/handle/10024/93441/Kessler_KBART_Helsinki.pdf?sequence=2)
 + [A deep dive into KBart](https://de.slideshare.net/NASIG/deep-dive-into-kbart)
 
-## File format
+## GOKB KBART Endpoint
 
-[KBART tab-separated template file](https://service-wiki.hbz-nrw.de/download/attachments/470024321/kbart_template_gokb.txt?version=1&modificationDate=1601291143438&api=v2)
+Each package managed and approved in GOKB can be retrieved via the KBART endpoint:
+
+https://gokb.org/gokb/packages/kbart/<GOKB-UUID/ID>
 
 ## File name
 
@@ -87,10 +89,8 @@ See [Knowledge Bases and Related Tools (KBART)Recommended Practice, Table 5: KBA
 |access_start_date|Date when the title was added the package. Date of earliest possible access via package license|S/M|
 |access_end_date|Date when title removed from the package. Date of last possible access via package license|S/M|
 |medium|Detailed media type of the publication|S/M|  
-|DOI of a monograph|DOI identifier or DOI link|M|
+|doi_identifier|DOI identifier|S/M|
 |ezb_id|Title ID form ZDB journal database|S| 
 |monograph_parent_collection_title|Extension for series titles|S/M|
-|subject_area|Subject classes. DDC or choose other via namespaces|S/M|
-|listprice_eur|List price in Euro (without currency sign) as numerical value|S/M|
-|listprice_gbp|List price in British pounds (without currency sign) as numerical value|S/M|
-|listprice_usd|List price in US Dollars (without currency sign) as numerical value|S/M|
+|subject_area|Describing subject terms|S/M|
+|series|Series containing the title|S/M|
