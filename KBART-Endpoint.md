@@ -1,54 +1,36 @@
-KBART stands for "Knowledge Base And Related Tools".
-
-## Goals:
-
-+ NISO "Best Practice" for the
-    * Transmission of title lists of e-resources offered by a provider in a package 
-    * Transmission of inventory information / holdings data from a provider for knowledge bases of link resolvers, ERM systems or discovery interfaces.
-    * Data exchange: "KBART is on data exchange among and between knowledge bases" (see [KBART: Knowledge Bases and Related Tools](https://www.uksg.org/sites/uksg.org/files/KBART_Phase_I_Recommended_Practice.pdf))
-+ Improvement of data quality exchanged between providers and knowledge bases.
-* Complement or replacement of existing metadata formats like ONIX-SOH.
-
-## Links
-
-+ [NISO specification (PDF)](https://groups.niso.org/apps/group_public/download.php/16900/RP-9-2014_KBART.pdf)
-+ [KBART Style Guide (Public version)](https://docs.google.com/document/d/1jF154euh8s_RWKX0Tb0ci1W_gzziYKd5ayy5SrjyVEg/edit)
-+ [KBART - a publisher'sview (PDF)](https://www.doria.fi/bitstream/handle/10024/93441/Kessler_KBART_Helsinki.pdf?sequence=2)
-+ [A deep dive into KBart](https://de.slideshare.net/NASIG/deep-dive-into-kbart)
-
-## GOKB KBART Endpoint
+# GOKB KBART Endpoint
 
 Each package in GOKB can be retrieved via the KBART endpoint once its list status has been _Checked_:
 
 `https://gokb.org/gokb/packages/kbart/<GOKB-UUID/ID>`
 
-## File name
+The endpoint supports the optional GET parameter `exportType`, which defines the type of KBART data returned. There are two possible values:
 
-```
-{ProviderName}_{Region/Consortia}_{PackageName}_{YYYY-MM-DD}.txt
-```
+### `exportType=tipp`
 
-+ ProviderName: Short name of the provider, e.g. Herdt, Springer, Emerald (managed in GOKB as the _Preferred Short Name_)
-+ Region/Consortium: Scope of the package.
-    * Region: If the package is only offered in one country or other regionally definable area, the country or region should be noted here. Example: Springer_Asia-Pacific_Medicine_2013-01-28.txt
-    * Consortia: If the package is tailored for a consortia, that should be noted here. Example: IOP_NESLi2_Option1-2011_2012-05-31.txt
-    * If the package is available worldwide "Global" should be added to the file name. Example: TaylorandFrancis_Global_AllTitles_2012-08-30.txt
-+ PackageName: Name for the package.
-    * Unique name of the package or vendor unique short name of the package.
-    * For package with all titles of a provider add "AllTitles" or "AllJournals". Example: TaylorandFrancis_Global_AllTitles_2012-08-30.txt
-+ YYYY-MM-DD: date of the KBART file in ISO-8601 format
+Returns the package as a KBART file where each row represents a **package title** (_TIPP = Title Instance Package Platform_).  
+The metadata reflects the original data provided by the content provider and stored in GOKB, closely matching the initially ingested information.
 
-## File content
+**Example:** 
 
-+ Tab as separator
-+ UTF-8 encoded
-+ Date information according to ISO 8601
-+ No empty line between header and content
-+ Titles should be sorted alphabetically
-+ A title should be listed multiple times if there is a "coverage gap" of at least 12 months
+`https://gokb.org/gokb/packages/kbart/<GOKB-UUID/ID>?exportType=tipp`
+
+### `exportType=title` **(Recommended)**
+
+Returns the package as a KBART file where each row represents the **enriched reference title** (_Title Instance_) managed by GOKB.  
+This includes additional identifiers and improved metadata quality compared to the original package data.
+
+**Example:**
+
+`https://gokb.org/gokb/packages/kbart/<GOKB-UUID/ID>?exportType=title`
+
+## **Recommendation**
+
+We recommend using `exportType=title` for higher data quality.  
+Regardless of the `exportType` used, the number of titlesand their identity within the KBART file remain unchanged.
 
 
-## KBART fields
+# KBART fields
 
 See [Knowledge Bases and Related Tools (KBART)Recommended Practice, Table 5: KBART data fields](https://groups.niso.org/apps/group_public/download.php/16900/RP-9-2014_KBART.pdf) 
 
@@ -80,7 +62,7 @@ See [Knowledge Bases and Related Tools (KBART)Recommended Practice, Table 5: KBA
 |preceding_publication_title_id|Title identifier of any preceding publication title. Applicable to serials and conference proceedings series.|S|
 |access_type|Access type.|S/M|
 
-## Proprietary GOKb fields
+## Proprietary GOKB fields
 
 |Field Name|Description|Serial/Monograph|
 |----------|-----------|----------------|
@@ -94,3 +76,22 @@ See [Knowledge Bases and Related Tools (KBART)Recommended Practice, Table 5: KBA
 |monograph_parent_collection_title|Extension for series titles|S/M|
 |subject_area|Describing subject terms|S/M|
 |series|Series containing the title|S/M|
+
+# Information on KBART
+KBART stands for "Knowledge Base And Related Tools".
+
+## Goals:
+
++ NISO "Best Practice" for the
+    * Transmission of title lists of e-resources offered by a provider in a package 
+    * Transmission of inventory information / holdings data from a provider for knowledge bases of link resolvers, ERM systems or discovery interfaces.
+    * Data exchange: "KBART is on data exchange among and between knowledge bases" (see [KBART: Knowledge Bases and Related Tools](https://www.uksg.org/sites/uksg.org/files/KBART_Phase_I_Recommended_Practice.pdf))
++ Improvement of data quality exchanged between providers and knowledge bases.
+* Complement or replacement of existing metadata formats like ONIX-SOH.
+
+## Links
+
++ [NISO specification (PDF)](https://groups.niso.org/apps/group_public/download.php/16900/RP-9-2014_KBART.pdf)
++ [KBART Style Guide (Public version)](https://docs.google.com/document/d/1jF154euh8s_RWKX0Tb0ci1W_gzziYKd5ayy5SrjyVEg/edit)
++ [KBART - a publisher'sview (PDF)](https://www.doria.fi/bitstream/handle/10024/93441/Kessler_KBART_Helsinki.pdf?sequence=2)
++ [A deep dive into KBart](https://de.slideshare.net/NASIG/deep-dive-into-kbart)
