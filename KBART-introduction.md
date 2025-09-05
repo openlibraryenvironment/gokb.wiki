@@ -20,7 +20,7 @@ KBART stands for "Knowledge Base And Related Tools".
 
 Each package managed and approved in GOKB can be retrieved via the KBART endpoint:
 
-https://gokb.org/gokb/packages/kbart/<GOKB-UUID/ID>
+`https://gokb.org/gokb/packages/kbart/<GOKB-UUID/ID>`
 
 ## File name
 
@@ -28,7 +28,7 @@ https://gokb.org/gokb/packages/kbart/<GOKB-UUID/ID>
 {ProviderName}_{Region/Consortia}_{PackageName}_{YYYY-MM-DD}.txt
 ```
 
-+ ProviderName: Short name of the provider, e.g. Herdt, Springer, Emerald
++ ProviderName: Short name of the provider, e.g. Herdt, Springer, Emerald (managed in GOKB as the _Preferred Short Name_)
 + Region/Consortium: Scope of the package.
     * Region: If the package is only offered in one country or other regionally definable area, the country or region should be noted here. Example: Springer_Asia-Pacific_Medicine_2013-01-28.txt
     * Consortia: If the package is tailored for a consortia, that should be noted here. Example: IOP_NESLi2_Option1-2011_2012-05-31.txt
