@@ -27,7 +27,7 @@ This includes additional identifiers and improved metadata quality compared to t
 ## **Recommendation**
 
 We recommend using `exportType=title` for higher data quality.  
-Regardless of the `exportType` used, the number of titlesand their identity within the KBART file remain unchanged.
+Regardless of the `exportType` used, the number of titles and their identity within the KBART file remain unchanged.
 
 
 # KBART fields
