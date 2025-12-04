@@ -8,9 +8,11 @@ A new bulk importer config can be created/updated by system superusers via the e
   "url": "<link to config JSON>",
   "cfg": "<JSON object of KBART bulk config>",
   "frequency": "<Daily|Weekly|Monthly|Quarterly|Yearly>", // value for source field 'frequency' for all packages
-  "active": <true|false>, // value for source field 'automatedUpdate' for all packages
+  "automatedUpdate": <true|false>, // value for source field 'automaticUpdates' for all packages
   "curatorPolicy": "<Add|Skip|New|Old>",
-  "prependProviderName": <true|false>
+  "prependProviderName": <true|false>,
+  "updateOnly": <true|false>,
+  "updateNames": <true|false>
 }
 ```
 If a bulk config for the specified `code` already exists, the current config will be overridden (if the user also created the previous config or has superuser status). If no config with the provided code exists, the current user will be set as `owner` of the new config.
