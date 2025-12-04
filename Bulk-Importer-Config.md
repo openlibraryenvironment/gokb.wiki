@@ -8,7 +8,7 @@ A new bulk importer config can be created/updated by system superusers via the e
   "url": "<link to config JSON>",
   "cfg": "<JSON object of KBART bulk config>",
   "frequency": "<Daily|Weekly|Monthly|Quarterly|Yearly>", // value for source field 'frequency' for all packages
-  "automatedUpdate": <true|false>, // value for source field 'automaticUpdates' for all packages
+  "active": <true|false>, // value for source field 'automaticUpdates' for all packages
   "curatorPolicy": "<Add|Skip|New|Old>",
   "prependProviderName": <true|false>,
   "updateOnly": <true|false>,
