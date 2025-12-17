@@ -47,7 +47,7 @@ The idea is to provide a config which is able to bundle multiple collections of 
 					"other_package_identifiers": [
 						{
 							"value": "<id value of package in selected namespace>",
-							"namespace": "<namespace for alternative package id>"
+							"namespace": "<existing GOKB namespace value for alternative package id like 'isil'>"
 						} 	
 					],
 					"package_created_date": "<date as YYYY-MM-DD>",
