@@ -5,46 +5,56 @@ The idea is to provide a config which is able to bundle multiple collections of 
 
 ```
 {
-  "collections": [
-    {
-      "collection_name": "journal_collections",
-      "scope": "",
-      "content_type": "",
-      "breakable": "",
-      "consistent": "",
-      "fixed": "",
-      "package_id_namespace": "test_pkg_ns",
-      "title_id_namespace": "",
-      "package_source": "platformX",
-      "package_provider": "",
-      "package_nominal_platform": "",
-      "package_curatory_group": "Test CG",
-      "global": "Consortium",
-      "global_note": "Test CG",
-      "package_list": [
-      {
-        "package_name": "Test Package Bulk One: 2023",
-        "package_uuid": "d43949d8-10c7-4317-b6b2-d7c628aa44b6",
-        "package_id_namespace": "test_pkg_ns",
-        "package_id": "2481",
-        "package_source": "platformX",
-        "package_provider": <GOKB Provider UUID>,
-        "package_nominal_platform": <GOKB Platform UUID>,
-        "package_curatory_group": "importing_group",
-        "package_titlelist": "https://kbart-platform.test/kbart",
-        "scope": "Front File",
-        "content_type": "Journal",
-        "breakable": false,
-        "consistent": false,
-        "fixed": false,
-        "global": "",
-        "global_note": "",
-        "title_id_namespace": "",
-        "package_created_date": "",
-        "package_changed_date": ""
-        }
-      ]
-    }
-  ]
+	"collections": [
+		{	
+			"collection_name": "<internal collection name, will not be displayed in GOKB>",
+			"scope": "<Front File|Back File|Aggregator|Master File",
+			"content_type": "<Book|Journal|Database|Mixed>",
+			"breakable": <true|false>,
+			"consistent": <true|false>,
+			"fixed": <true|false>,
+			"package_id_namespace": "<namespace for package id>",
+			"title_id_namespace": "<namespace for column title_id in KBART>",
+			"package_source": "<name of provider-code in config upload>",
+			"package_provider": "<GOKB-UUID of platform provider>",
+			"package_content_provider": "<GOKB-UUID of content provider if different from package_provider>",
+			"package_nominal_platform": "<GOKB-UUID of nominal package platform>",
+			"package_curatory_group": "<GOKB curatory group name>",
+			"global": "<Global|Regional|Consortium|Local|Other",
+			"global_note": "<free-text for global scope like institution name for Local>",
+			"package_list": [
+				{
+					"package_name": "<package name in GOKB standard>",
+					"package_uuid": "<GOKB-UUID for existing GOKB package to update>",
+					"scope": "<Front File|Back File|Aggregator|Master File",
+					"content_type": "<Book|Journal|Database|Mixed>",
+					"breakable": <true|false>,
+					"consistent": <true|false>,
+					"fixed": <true|false>,
+					"global": "<Global|Regional|Consortium|Local|Other",
+					"global_note": "<free-text for global scope like institution name for Local>",
+					"package_id_namespace": "<namespace for package id>",
+					"package_id": "<ID of package dependent of package_id_namespace>",
+					"title_id_namespace": "<namespace for column title_id in KBART>",
+					"package_source": "<name of provider-code in config upload>",
+					"package_provider": "<GOKB-UUID of platform provider>",
+					"package_content_provider": "<GOKB-UUID of content provider if different from package_provider>",
+					"package_nominal_platform": "<GOKB-UUID of nominal package platform>",
+					"package_curatory_group": "<GOKB curatory group name>",
+					"start_year": "<start year of package as YYYY>",
+					"end_year": "<start year of package as YYYY>",
+					"package_titlelist": "<URL of KBART title list>",
+					"other_package_identifiers": [
+						{
+							"value": "<id value of package in selected namespace>",
+							"namespace": "<namespace for alternative package id>"
+						} 	
+					],
+					"package_created_date": "<date as YYYY-MM-DD>",
+					"package_changed_date": "<date as YYYY-MM-DD>"
+				}			
+			]
+		}
+	]
 }
 ```
