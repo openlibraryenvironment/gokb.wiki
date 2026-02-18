@@ -26,11 +26,13 @@ For more information concerning specific record fields, see [[ Opensearch Record
 | name          | -                                                                                                                               | name                                      |
 | altname       | -                                                                                                                               | variantNames                              |
 | label         | -                                                                                                                               | name+variantNames                         |
+| qsName        | Query string search, so wildcards and boolean operators may be used                                                                                                                           | name (ICU normalized) + variantNames      |
 | suggest       | -                                                                                                                               | name (ngram search)                       |
 | componentType | Package, Title, Journal, Book, Database, Platform, Org, TIPP                                                                    | niceName                                  |
 | uuid          | -                                                                                                                               | uuid                                      |
 | status        | Current, Retired, Expected, Deleted (Repeatable)                                                                                | status.value                              |
 | identifier    | {identifier value} or {namespace},{identifier value}                                                                            | ids                                       |
+| subject       | {heading} or {scheme};{heading} (wildcard `*` is allowed)                                                                   | subjects                                  |
 | id            | {OID*}                                                                                                                          | logEntityId                               |
 | changedSince  | `yyyy-MM-dd HH:mm:ss`  or `yyyy-MM-dd`                                                                                          | lastUpdated                               |
 | changedBefore | `yyyy-MM-dd HH:mm:ss`  or `yyyy-MM-dd`                                                                                          | lastUpdated                               |
@@ -45,10 +47,14 @@ For more information concerning specific record fields, see [[ Opensearch Record
 | publisher         | {OID*}/{uuid}/{name}                                    | TitleInstance/JournalInstance/BookInstance/DatabaseInstance | currentPublisher              |
 | listStatus        | Checked, In Progress                                    | Package                                                     | listStatus                    |
 | contentType       | Journal, Book, Database, Mixed                          | Package                                                     | contentType                   |
+| global            | Global, Consortium, Regional, Local                     | Package                                                     | global                        |
+| editStatus        | Approved, In Progress, Rejected                         | Package                                                     | editStatus                    |
+| packageYear       | `yyyy`                                                  | Package                                                       | startYear/endYear           |
 | primaryUrl        | -                                                       | Platform                                                    | primaryUrl                    |
 | linkedPackage/pkg | {OID*}/{uuid}/{name}                                    | TIPP                                                        | pkg                           |
 | linkedTitle/title | {OID*}/{uuid}/{name}                                    | TIPP                                                        | title                         |
 | importId          | -                                                       | TIPP                                                        | importId                      |
+| publicationType   | Serial, Monograph, Database, Other                      | TIPP                                                           | publicationType             |
 | role              | Content Provider, Platform Provider, Imprint, Publisher | Org                                                         | roles (name)                  |
 | curatoryGroup     | -                                                       | Package/Platform                                            | curatoryGroups (name)         |
 | platform          | {OID*}/{uuid}/{name}                                    | TIPP/Package                                                | hostPlatform/nominalPlatform  |
