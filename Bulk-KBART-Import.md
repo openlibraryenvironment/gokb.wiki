@@ -22,6 +22,7 @@ The idea is to provide a config which is able to bundle multiple collections of 
 			"package_curatory_group": "<GOKB curatory group name>",
 			"global": "<Global|Regional|Consortium|Local|Other",
 			"global_note": "<free-text for global scope like institution name for Local>",
+			"ftp_config": "<name of ftp endpoint config in GOKB>"
 			"package_list": [
 				{
 					"package_name": "<package name in GOKB standard>",
@@ -44,6 +45,8 @@ The idea is to provide a config which is able to bundle multiple collections of 
 					"start_year": "<start year of package as YYYY>",
 					"end_year": "<start year of package as YYYY>",
 					"package_titlelist": "<URL of KBART title list>",
+					"ftp_config": "<name of ftp endpoint config in GOKB>",
+					"package_titlelist_ftppath": "<FTP path of KBART title list>",
 					"other_package_identifiers": [
 						{
 							"value": "<id value of package in selected namespace>",
